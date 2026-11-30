@@ -1,0 +1,23 @@
+{
+  "name": "aegee-aachen-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website of AEGEE-Aachen e.V. — built with Eleventy, edited via Pages CMS",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "check": "node scripts/check-links.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-img": "^6.0.0",
+    "@fontsource/bebas-neue": "^5.0.0",
+    "@fontsource/open-sans": "^5.0.0",
+    "@fortawesome/fontawesome-free": "^6.5.0",
+    "js-yaml": "^4.1.0"
+  }
+}

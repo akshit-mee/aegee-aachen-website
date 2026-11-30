@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────
+#  Kleine Beschriftungen, die auf mehreren Seiten vorkommen.
+# ─────────────────────────────────────────────────────────────
+impressum: { de: Impressum, en: Legal Notice }
+privacy: { de: Datenschutzerklärung, en: Privacy Policy }
+email: { de: E-Mail, en: Email }
+more: { de: Mehr erfahren, en: Learn more }
+menu: { de: Menü, en: Menu }
+switch_language: { de: English version, en: Deutsche Version }
+skip_to_content: { de: Zum Inhalt springen, en: Skip to content }
+follow_instagram: { de: Instagram, en: Instagram }
+follow_facebook: { de: Facebook, en: Facebook }
+legal_german_only: { de: "", en: "The legal texts on this page are only available in German." }
+not_found_title: { de: Seite nicht gefunden, en: Page not found }
+not_found_text: { de: "Diese Seite gibt es leider nicht (mehr). Vielleicht findest Du, was Du suchst, auf der Startseite.", en: "Sorry, this page does not exist (anymore). Maybe you can find what you are looking for on the homepage." }
+to_home: { de: Zur Startseite, en: Go to homepage }

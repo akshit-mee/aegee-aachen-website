@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  {% include "partials/zigzag.njk" %}
+  <div class="container footer-inner">
+    <p class="footer-copy">
+      © {{ "" | year }} {{ site.name }}
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="{{ routes.contact[lang] }}">{{ ui.impressum | t(lang) }}</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="{{ routes.privacy[lang] }}">{{ ui.privacy | t(lang) }}</a>
+    </p>
+    <p class="footer-social">
+      {%- if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">{% icon "instagram" %}</a>{% endif %}
+      {%- if site.facebook_url %}<a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">{% icon "square-facebook" %}</a>{% endif %}
+    </p>
+  </div>
+</footer>

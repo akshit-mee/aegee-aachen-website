@@ -1,0 +1,47 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: activities
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ activities.intro_title | t(lang) }}"
+---
+{%- set headerTitle = activities.intro_title | t(lang) %}
+{%- set headerText = activities.intro_text | t(lang) %}
+{% include "partials/page-header.njk" %}
+
+<section class="section text-center" id="events">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <span class="service-icon text-blue">{% icon "bell" %}</span>
+        <h2 class="section-heading">{{ activities.events_title | t(lang) }}</h2>
+        <hr>
+        <p>{{ activities.events_text | t(lang) }}</p>
+        <p class="btn-row">
+          {%- if site.instagram_url %}<a class="btn btn-primary" href="{{ site.instagram_url }}" target="_blank" rel="noopener">{% icon "instagram" %} {{ ui.follow_instagram | t(lang) }}</a>{% endif %}
+          {%- if site.facebook_url %}<a class="btn btn-outline" href="{{ site.facebook_url }}" target="_blank" rel="noopener">{% icon "facebook" %} {{ ui.follow_facebook | t(lang) }}</a>{% endif %}
+        </p>
+      </div>
+      <div>
+        <span class="service-icon text-red">{% icon "repeat" %}</span>
+        <h2 class="section-heading">{{ activities.regular_title | t(lang) }}</h2>
+        <hr>
+        <h3>{{ site.stammtisch_title | t(lang) }}</h3>
+        <p>{{ site.stammtisch_time | t(lang) }}<br>{{ site.stammtisch_place | t(lang) }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- for a in activities.items %}
+{% include "partials/zigzag.njk" %}
+<section class="section bg-{{ a.color }} text-center" id="{{ a.id }}">
+  <div class="container narrow">
+    <span class="service-icon">{% icon a.icon %}</span>
+    <h2 class="section-heading">{{ a.title | t(lang) }}</h2>
+    <hr class="light">
+    <div class="lead-text text-left-mobile">{{ a.long | t(lang) | md | safe }}</div>
+  </div>
+</section>
+{%- endfor %}

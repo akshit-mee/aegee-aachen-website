@@ -1,0 +1,67 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: home
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ site.name }}"
+---
+<header class="masthead masthead-home" style="--hero: url('{{ home.hero_image | url }}')">
+  <div class="container masthead-content">
+    <h1 class="tagline">
+      <span class="text-yellow">{{ home.tagline_1 | t(lang) | mdInline | safe }}</span><br>
+      <span>{{ home.tagline_2 | t(lang) | mdInline | safe }}</span>
+    </h1>
+    <hr>
+    <div class="masthead-text">{{ home.mission | t(lang) | md | safe }}</div>
+    <a class="btn btn-xl btn-primary" href="#about">{{ home.mission_button | t(lang) }}</a>
+  </div>
+</header>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-green text-center" id="about">
+  <div class="container narrow">
+    <h2 class="section-heading">{{ home.about_title | t(lang) }}</h2>
+    <hr class="light">
+    <div class="lead-text">{{ home.about_text | t(lang) | md | safe }}</div>
+    <a class="btn btn-xl btn-light" href="#activities">{{ home.about_button | t(lang) }}</a>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section text-center" id="activities">
+  <div class="container">
+    <h2 class="section-heading">{{ home.activities_title | t(lang) }}</h2>
+    <hr>
+    <div class="card-grid">
+      {%- for a in activities.items %}
+      <a class="service-box" href="{{ routes.activities[lang] }}#{{ a.id }}">
+        <span class="service-icon text-{{ a.color }}">{% icon a.icon %}</span>
+        <h3>{{ a.title | t(lang) }}</h3>
+        <p>{{ a.short | t(lang) }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-blue text-center" id="interest">
+  <div class="container">
+    <h2 class="section-heading">{{ home.interest_title | t(lang) }}</h2>
+    <hr>
+    <p class="lead-text">{{ home.interest_text | t(lang) }}</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        {% icon "house", "icon-3x" %}
+        <h3>{{ site.stammtisch_title | t(lang) }}</h3>
+        <p>{{ site.stammtisch_time | t(lang) }}<br>{{ site.stammtisch_place | t(lang) }}</p>
+      </div>
+      <div class="contact-item">
+        {% icon "envelope", "icon-3x" %}
+        <h3>{{ ui.email | t(lang) }}</h3>
+        <p>{{ site.email_info }}</p>
+      </div>
+    </div>
+  </div>
+</section>

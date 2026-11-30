@@ -1,0 +1,9 @@
+{#- One person on the team page. Expects: person, lang -#}
+<article class="person">
+  <div class="avatar">{% avatar person.photo, person.name %}</div>
+  <h3 class="person-name">{{ person.name }}</h3>
+  {%- set role = person.role | t(lang) %}
+  {%- if role %}<p class="person-role">{{ role }}</p>{% endif %}
+  {%- set text = person.text | t(lang) %}
+  {%- if text %}<div class="person-text">{{ text | md | safe }}</div>{% endif %}
+</article>

@@ -1,0 +1,41 @@
+{#- Base layout: <head>, navigation, footer. Used by every page. -#}
+{%- set otherLang = "en" if lang == "de" else "de" -%}
+{%- set fullTitle = site.name if pageKey == "home" else (title ~ " – " ~ site.name) -%}
+{%- set description = (description or (home.mission | t(lang))) | plain -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="theme-color" content="#163e7a">
+  {%- if isPreview %}
+  <meta name="robots" content="noindex, nofollow">{# preview copy on GitHub Pages – keep it out of Google #}
+  {%- endif %}
+  {%- if routes[pageKey] %}
+  <link rel="canonical" href="{{ site.url }}{{ routes[pageKey][lang] }}">
+  <link rel="alternate" hreflang="de" href="{{ site.url }}{{ routes[pageKey].de }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ routes[pageKey].en }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ routes[pageKey].de }}">
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ site.url }}{{ home.hero_image }}">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">
+  <script src="{{ '/assets/js/main.js' | versioned }}" defer></script>
+</head>
+<body class="page-{{ pageKey }}">
+  <a class="skip-link" href="#content">{{ ui.skip_to_content | t(lang) }}</a>
+  {% include "partials/nav.njk" %}
+  <main id="content">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</body>
+</html>

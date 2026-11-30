@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────
+#  Startseite. Texte: **fett** schreibt man mit zwei Sternchen.
+#  Die 6 Aktivitäten-Kacheln kommen aus "Aktivitäten".
+# ─────────────────────────────────────────────────────────────
+hero_image: /assets/img/homebg.jpg
+tagline_1:
+  de: "**some** call it **europe**,"
+  en: "**some** call it **europe**,"
+tagline_2:
+  de: "**we** call it **home**."
+  en: "**we** call it **home**."
+mission:
+  de: "**AEGEE fördert die Entwicklung eines demokratischen, vielfältigen und grenzenlosen Europas, das gesellschaftlich, wirtschaftlich und politisch integriert ist und durch junge Menschen aktiv mitgestaltet wird.**"
+  en: "**AEGEE encourages the development of a democratic and diverse Europe without borders, that is socially, economically and politically integrated and actively shaped by young people.**"
+mission_button:
+  de: Wie machen wir das?
+  en: How do we do that?
+
+about_title:
+  de: Wir bauen Grenzen ab.
+  en: We remove borders.
+about_text:
+  de: "**Vor allem in den Köpfen.** Die „Association des États Généraux des Étudiants de l’Europe“ ist ein internationales Studierenden-Netzwerk und umfasst über 240 Lokalgruppen in mehr als 40 europäischen Ländern. Dadurch fördern wir den interkulturellen Austausch und Dialog miteinander."
+  en: "**Especially in the mind.** The “Association des États Généraux des Étudiants de l’Europe” is an international student network and includes more than 240 local groups in over 40 European countries. This way we encourage intercultural exchange and dialogue with each other."
+about_button:
+  de: Und in Aachen?
+  en: And in Aachen?
+
+activities_title:
+  de: Lokale Aktivitäten
+  en: Local Activities
+
+interest_title:
+  de: Interessiert? Geil!
+  en: Are you interested? Awesome!
+interest_text:
+  de: Komm zu unserem Stammtisch oder schreib uns eine E-Mail!
+  en: Come to our weekly meeting ("Stammtisch") or send us an email!

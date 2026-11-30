@@ -1,0 +1,66 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: contact
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ legal.title | t(lang) }}"
+---
+{%- set headerTitle = legal.title | t(lang) %}
+{%- set headerText = "" %}
+{% include "partials/page-header.njk" %}
+
+<section class="section" id="impressum">
+  <div class="container">
+    <div class="address-grid">
+      <div class="address-card address-main">
+        {% icon "house", "icon-2x text-blue" %}
+        <h2>{{ site.name }}</h2>
+        <p>{{ site.address.street }}<br>{{ site.address.city }}</p>
+        <p>{{ ui.email | t(lang) }}: {{ site.email_info }}<br>
+          <a href="{{ site.url }}">{{ site.url | replace("https://", "") }}</a><br>
+          <a href="{{ site.erasmus_url }}" target="_blank" rel="noopener">{{ site.erasmus_url | replace("https://", "") }}</a></p>
+      </div>
+      <div class="address-card">
+        <h3>{{ legal.represented_title | t(lang) }}</h3>
+        <p>{{ legal.represented_text | t(lang) }}</p>
+        <ul class="plain-list">
+          {%- for group in team.groups %}{% if group.is_board %}{% for p in group.people %}
+          <li>{{ p.name }}{% if p.role | t(lang) %} ({{ p.role | t(lang) }}){% endif %}</li>
+          {%- endfor %}{% endif %}{% endfor %}
+        </ul>
+        <p><a href="{{ routes.team[lang] }}#vorstand">→ {{ team.title | t(lang) }}</a></p>
+      </div>
+      <div class="address-card">
+        <h3>{{ legal.postal_title | t(lang) }}</h3>
+        <p>{{ site.postal_address.note | t(lang) }}</p>
+        <p>{{ site.name }}<br>{{ site.postal_address.street }}<br>{{ site.postal_address.city }}</p>
+      </div>
+      <div class="address-card">
+        <h3>{{ legal.office_title | t(lang) }}</h3>
+        <p>{{ site.office_note | t(lang) }}</p>
+        <p>{{ site.address.street }}<br>{{ site.address.city }}<br>{{ site.email_board }}</p>
+      </div>
+      <div class="address-card">
+        <h3>{{ legal.register_title | t(lang) }}</h3>
+        <p>{{ legal.register_text | t(lang) }}<br>
+          {{ legal.register_court_label | t(lang) }}: {{ site.register.court }}<br>
+          {{ legal.register_number_label | t(lang) }}: {{ site.register.number }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-light" id="haftungsausschluss">
+  <div class="container narrow">
+    <span class="service-icon text-blue center-block">{% icon "circle-info" %}</span>
+    <h2 class="section-heading text-center">{{ legal.disclaimer_title | t(lang) }}</h2>
+    <hr>
+    {%- if ui.legal_german_only | t(lang) and lang != "de" %}<p class="note">{{ ui.legal_german_only | t(lang) }}</p>{% endif %}
+    {%- for d in legal.disclaimer %}
+    <h3>{{ d.title | t(lang) }}</h3>
+    {{ d.text | t(lang) | md | safe }}
+    {%- endfor %}
+  </div>
+</section>

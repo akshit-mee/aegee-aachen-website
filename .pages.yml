@@ -1,0 +1,237 @@
+# Pages CMS configuration – https://pagescms.org/docs/
+# Defines the edit forms board members see at https://app.pagescms.org
+# Every text exists in German (de) and English (en). An empty English text
+# automatically shows the German one on the English page.
+
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+
+content:
+  # ───────────────────────── Vorstand & Team ─────────────────────────
+  - name: team
+    label: "👥 Vorstand & Team"
+    type: file
+    path: src/_data/team.yml
+    format: yaml
+    fields:
+      - { name: title, label: Seitentitel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: intro, label: Einleitung, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - name: groups
+        label: Gruppen
+        description: "Vorstand, Arbeitsstab, Advisory Board, Schirmherren … Reihenfolge per Drag & Drop."
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Überschrift, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+          - { name: id, label: "Kurz-ID (für Links, z. B. vorstand)", type: string, required: true, description: "Nur Kleinbuchstaben und Bindestriche. Nicht ändern, wenn nicht nötig." }
+          - { name: color, label: Hintergrundfarbe, type: select, options: { values: [blue, red, yellow, green, purple] } }
+          - { name: email, label: "Kontakt-E-Mail (optional)", type: string }
+          - { name: is_board, label: "Ist der Vorstand? (Namen erscheinen im Impressum)", type: boolean }
+          - { name: intro, label: Beschreibung, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+          - name: people
+            label: Personen
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: role, label: "Rolle / Amt", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+              - { name: photo, label: "Foto (quadratisch ist am besten; ohne Foto werden Initialen gezeigt)", type: image }
+              - { name: text, label: "Text / Zitat (optional)", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+
+  # ───────────────────────── Allgemeine Infos ─────────────────────────
+  - name: site
+    label: "⚙️ Allgemeine Infos (E-Mails, Links, Stammtisch, Adressen)"
+    type: file
+    path: src/_data/site.yml
+    format: yaml
+    fields:
+      - { name: name, label: Vereinsname, type: string }
+      - { name: url, label: Website-Adresse, type: string }
+      - { name: membership_form_url, label: "🔗 Link zum Google-Formular „Mitglied werden“", type: string, description: "Leer lassen = statt Button wird die Info-E-Mail angezeigt." }
+      - { name: merch_url, label: "Link zum Merch-Shop (optional)", type: string }
+      - { name: email_info, label: "E-Mail allgemein", type: string }
+      - { name: email_board, label: "E-Mail Vorstand", type: string }
+      - { name: email_privacy, label: "E-Mail Datenschutz", type: string }
+      - { name: instagram_url, label: Instagram-Link, type: string }
+      - { name: facebook_url, label: Facebook-Link, type: string }
+      - { name: erasmus_url, label: Erasmus-Website, type: string }
+      - { name: stammtisch_title, label: "Stammtisch – Name", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: stammtisch_time, label: "Stammtisch – Wann", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: stammtisch_place, label: "Stammtisch – Wo", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: address, label: "Vereinsadresse / Büro", type: object, fields: [ { name: street, label: Straße, type: string }, { name: city, label: "PLZ Ort", type: string } ] }
+      - name: postal_address
+        label: Postadresse
+        type: object
+        fields:
+          - { name: note, label: Hinweis, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+          - { name: street, label: Straße, type: string }
+          - { name: city, label: "PLZ Ort", type: string }
+      - { name: office_note, label: "Büro – Hinweis", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: register, label: Vereinsregister, type: object, fields: [ { name: court, label: Registergericht, type: string }, { name: number, label: Registernummer, type: string } ] }
+
+  # ───────────────────────── Startseite ─────────────────────────
+  - name: home
+    label: "🏠 Startseite"
+    type: file
+    path: src/_data/home.yml
+    format: yaml
+    fields:
+      - { name: hero_image, label: "Hintergrundbild oben (auch für Unterseiten)", type: image }
+      - { name: tagline_1, label: "Slogan Zeile 1 (gelb) – **fett** mit Sternchen", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: tagline_2, label: "Slogan Zeile 2 (weiß)", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: mission, label: Leitbild-Text, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: mission_button, label: "Button unter dem Leitbild", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: about_title, label: "Grüner Abschnitt – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: about_text, label: "Grüner Abschnitt – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: about_button, label: "Grüner Abschnitt – Button", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: activities_title, label: "Überschrift Aktivitäten", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: interest_title, label: "Blauer Abschnitt – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: interest_text, label: "Blauer Abschnitt – Text", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+
+  # ───────────────────────── Aktivitäten ─────────────────────────
+  - name: activities
+    label: "🌍 Neues & Aktivitäten"
+    type: file
+    path: src/_data/activities.yml
+    format: yaml
+    fields:
+      - { name: intro_title, label: Seitentitel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: intro_text, label: Einleitung, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: events_title, label: "„Was steht an?“ – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: events_text, label: "„Was steht an?“ – Text (verweist auf Instagram/Facebook)", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: regular_title, label: "„Regelmäßige Termine“ – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - name: items
+        label: Aktivitäten
+        description: "Erscheinen als Kacheln auf der Startseite und als farbige Abschnitte auf der Aktivitäten-Seite."
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+          - { name: id, label: "Kurz-ID (für Links, z. B. erasmus)", type: string, required: true }
+          - { name: icon, label: "Icon-Name", type: string, description: "Ein Font-Awesome-Icon, z. B. globe, heart, users, music, camera. Suche: fontawesome.com/search?ic=free" }
+          - { name: color, label: Farbe, type: select, options: { values: [blue, red, yellow, green, purple] } }
+          - { name: short, label: "Kurztext (Kachel Startseite)", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+          - { name: long, label: "Langtext (Aktivitäten-Seite)", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+
+  # ───────────────────────── Mitglied werden ─────────────────────────
+  - name: membership
+    label: "✍️ Mitglied werden"
+    type: file
+    path: src/_data/membership.yml
+    format: yaml
+    fields:
+      - { name: title, label: Seitentitel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: intro, label: Einleitung, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: form_title, label: "Anmeldung – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: form_text, label: "Anmeldung – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: form_button, label: "Anmeldung – Button", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: form_missing, label: "Text, wenn kein Formular-Link eingetragen ist", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: fee_title, label: "Beitrag – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: fee_text, label: "Beitrag – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: merch_title, label: "Merch – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: merch_text, label: "Merch – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: merch_button, label: "Merch – Button", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: consent_title, label: "Einverständnis – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: consent_text, label: "Einverständnis – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+
+  # ───────────────────────── Menü & Beschriftungen ─────────────────────────
+  - name: nav
+    label: "☰ Menü"
+    type: file
+    path: src/_data/nav.yml
+    format: yaml
+    fields:
+      - name: items
+        label: Menüpunkte
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Beschriftung, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+          - { name: page, label: "Interne Seite", type: select, options: { values: ["", home, team, activities, join, contact, privacy] } }
+          - { name: url, label: "ODER externer Link", type: string }
+
+  - name: ui
+    label: "🏷️ Kleine Beschriftungen"
+    type: file
+    path: src/_data/ui.yml
+    format: yaml
+    fields:
+      - { name: impressum, label: Impressum, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: privacy, label: Datenschutz, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: email, label: E-Mail, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: more, label: Mehr erfahren, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: menu, label: Menü, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: switch_language, label: Sprachwechsel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: skip_to_content, label: "Zum Inhalt springen", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: follow_instagram, label: "Button Instagram", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: follow_facebook, label: "Button Facebook", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: legal_german_only, label: "Hinweis „nur auf Deutsch“", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: not_found_title, label: "404 – Titel", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: not_found_text, label: "404 – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: to_home, label: "404 – Button", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+
+  # ───────────────────────── Rechtliches ─────────────────────────
+  - name: legal
+    label: "⚖️ Impressum (Rechtstexte – nur nach Absprache ändern)"
+    type: file
+    path: src/_data/legal.yml
+    format: yaml
+    fields:
+      - { name: title, label: Seitentitel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: represented_title, label: "„Vertreten durch“ – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: represented_text, label: "„Vertreten durch“ – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: postal_title, label: "Postadresse – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: office_title, label: "Büro – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: register_title, label: "Register – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: register_text, label: "Register – Text", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: register_court_label, label: "Beschriftung Registergericht", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: register_number_label, label: "Beschriftung Registernummer", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: disclaimer_title, label: "Haftungsausschluss – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - name: disclaimer
+        label: "Haftungsausschluss – Abschnitte"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Überschrift, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+          - { name: text, label: Text, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+
+  - name: privacy
+    label: "🔒 Datenschutzerklärung (Rechtstext – nur nach Absprache ändern)"
+    type: file
+    path: src/_data/privacy.yml
+    format: yaml
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: intro, label: Einleitung, type: text }
+      - { name: english_note, label: "Hinweis auf der englischen Seite", type: string }
+      - { name: contact_title, label: "Ansprechpartner – Überschrift", type: string }
+      - { name: contact_address, label: "Ansprechpartner – Adresse", type: text }
+      - { name: contact_text, label: "Ansprechpartner – Text", type: text }
+      - { name: systems_title, label: "Systeme – Überschrift", type: string }
+      - { name: systems, label: "Datenverarbeitende Systeme", type: object, list: true, fields: [ { name: title, label: Überschrift, type: string }, { name: text, label: Text, type: text } ] }
+      - { name: data_title, label: "Daten – Überschrift", type: string }
+      - { name: data, label: "Erfasste Daten", type: object, list: true, fields: [ { name: title, label: Überschrift, type: string }, { name: items, label: "Liste (eine Zeile pro Punkt, mit „- “ beginnen)", type: text } ] }
+      - { name: register_title, label: "Verarbeitungsverzeichnis – Überschrift", type: string }
+      - { name: register_intro, label: "Verarbeitungsverzeichnis – Einleitung", type: string }
+      - { name: register_columns, label: "Tabellen-Spalten", type: string, list: true }
+      - name: register_groups
+        label: "Verarbeitungsverzeichnis – Gruppen"
+        type: object
+        list: true
+        fields:
+          - { name: number, label: Nummer, type: string }
+          - { name: title, label: Titel, type: string }
+          - name: rows
+            label: Zeilen
+            type: object
+            list: true
+            fields:
+              - { name: nr, label: "#", type: string }
+              - { name: responsible, label: Verantwortlich, type: string }
+              - { name: purpose, label: Zweck, type: string }
+              - { name: subjects, label: Betroffenengruppen, type: string }
+              - { name: data, label: Datenkategorien, type: text }
+              - { name: recipients, label: Empfänger, type: text }
+              - { name: third_country, label: "Übermittlung in Drittstaaten", type: string }
+              - { name: deletion, label: Löschfrist, type: string }

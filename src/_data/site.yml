@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────
+#  Allgemeine Infos — wird auf der ganzen Website verwendet.
+#  Bearbeiten am besten über Pages CMS ("Allgemeine Infos").
+# ─────────────────────────────────────────────────────────────
+name: AEGEE-Aachen e.V.
+url: https://www.aegee-aachen.org
+
+# E-Mail-Adressen (werden auf der Website automatisch vor Spam-Bots versteckt)
+email_info: info@aegee-aachen.org
+email_board: vorstand@aegee-aachen.org
+email_privacy: privacy@aegee-aachen.org
+
+# Links
+membership_form_url: ""          # Link zum Google-Formular "Mitglied werden" (leer = Button zeigt E-Mail-Kontakt)
+merch_url: ""                    # Link zum Merch-Shop / Bestellformular (leer = kein Button)
+instagram_url: https://instagram.com/AEGEE.Aachen
+facebook_url: https://facebook.com/AEGEE.Aachen
+erasmus_url: https://www.erasmus-aachen.de
+
+# Stammtisch (wöchentliches Treffen)
+stammtisch_title:
+  de: Stammtisch
+  en: Weekly Meeting
+stammtisch_time:
+  de: Jeden Montag um 19 Uhr
+  en: Every Monday at 7 pm
+stammtisch_place:
+  de: AEGEE-Aachen Büro, Elisabethstraße 16
+  en: AEGEE-Aachen Office, Elisabethstraße 16
+
+# Adressen (Impressum)
+address:
+  street: Elisabethstr. 16
+  city: 52062 Aachen
+postal_address:
+  note:
+    de: Die Poststelle der RWTH Aachen nimmt die Post für uns entgegen.
+    en: The RWTH Aachen mail room receives our post.
+  street: Süsterfeldstraße 27
+  city: 52072 Aachen
+office_note:
+  de: Unser Büro ist nicht durchgehend besetzt.
+  en: Our office is not staffed at all times.
+register:
+  court: Amtsgericht Aachen
+  number: "2444"

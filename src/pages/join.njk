@@ -1,0 +1,62 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: join
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ membership.title | t(lang) }}"
+---
+{%- set headerTitle = membership.title | t(lang) %}
+{%- set headerText = membership.intro | t(lang) %}
+{% include "partials/page-header.njk" %}
+
+<section class="section text-center" id="form">
+  <div class="container narrow">
+    <span class="service-icon text-green">{% icon "user-plus" %}</span>
+    <h2 class="section-heading">{{ membership.form_title | t(lang) }}</h2>
+    <hr>
+    {%- if site.membership_form_url %}
+    <p class="lead-text">{{ membership.form_text | t(lang) }}</p>
+    <a class="btn btn-xl btn-primary" href="{{ site.membership_form_url }}" target="_blank" rel="noopener">{{ membership.form_button | t(lang) }} {% icon "arrow-up-right-from-square" %}</a>
+    {%- else %}
+    <p class="lead-text">{{ membership.form_missing | t(lang) }}<br><strong>{{ site.email_info }}</strong></p>
+    {%- endif %}
+    <div class="info-card">
+      {% icon "house", "icon-2x text-blue" %}
+      <div>
+        <h3>{{ site.stammtisch_title | t(lang) }}</h3>
+        <p>{{ site.stammtisch_time | t(lang) }} · {{ site.stammtisch_place | t(lang) }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-blue" id="beitrag">
+  <div class="container narrow">
+    <h2 class="section-heading text-center">{{ membership.fee_title | t(lang) }}</h2>
+    <hr class="light">
+    <div class="lead-text">{{ membership.fee_text | t(lang) | md | safe }}</div>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-yellow" id="merch">
+  <div class="container narrow">
+    <h2 class="section-heading text-center">{{ membership.merch_title | t(lang) }}</h2>
+    <hr class="light">
+    <div class="lead-text">{{ membership.merch_text | t(lang) | md | safe }}</div>
+    {%- if site.merch_url %}
+    <p class="text-center"><a class="btn btn-xl btn-dark" href="{{ site.merch_url }}" target="_blank" rel="noopener">{{ membership.merch_button | t(lang) }}</a></p>
+    {%- endif %}
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section" id="einverstaendnis">
+  <div class="container narrow">
+    <h2 class="section-heading text-center">{{ membership.consent_title | t(lang) }}</h2>
+    <hr>
+    {{ membership.consent_text | t(lang) | md | safe }}
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: team
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ team.title | t(lang) }}"
+---
+{#- Note: "asyncEach" (instead of "for") is needed because photos are resized while rendering. -#}
+{%- set headerTitle = team.title | t(lang) %}
+{%- set headerText = team.intro | t(lang) %}
+{% include "partials/page-header.njk" %}
+
+{%- asyncEach group in team.groups %}
+<section class="section bg-{{ group.color }} text-center" id="{{ group.id }}">
+  <div class="container">
+    <h2 class="section-heading">{{ group.title | t(lang) }}</h2>
+    <hr class="light">
+    <div class="narrow lead-text">
+      {{ group.intro | t(lang) | md | safe }}
+      {%- if group.email %}<p class="group-email">{% icon "envelope" %} {{ group.email }}</p>{% endif %}
+    </div>
+    <div class="people-grid{% if group.people | length < 3 %} few{% endif %}">
+      {%- asyncEach person in group.people %}
+        {% include "partials/person-card.njk" %}
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+{%- if not loop.last %}
+{% include "partials/zigzag.njk" %}
+{%- endif %}
+{%- endeach %}

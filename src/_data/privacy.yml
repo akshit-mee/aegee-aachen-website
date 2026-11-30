@@ -1,0 +1,110 @@
+# ─────────────────────────────────────────────────────────────
+#  Datenschutzerklärung (nur Deutsch – die englische Seite zeigt denselben Text
+#  mit einem Hinweis). Rechtstext: Änderungen bitte mit dem Vorstand abstimmen.
+#
+#  ⚠ ZU PRÜFEN (neue Website, Stand 2026):
+#   - Adresse "Ansprechpartner": Templergraben 55 (wie bisher) oder Elisabethstr. 16?
+#   - Abschnitte "Facebook-App" und "Google reCaptcha" wurden entfernt,
+#     weil die neue Website beides nicht mehr nutzt.
+#   - Abschnitt "Google Forms (Mitgliedsantrag)" ist NEU und sollte geprüft werden.
+#   - "Google GSuite" heißt inzwischen "Google Workspace".
+#   - Ggf. ergänzen: Hosting / Server-Logfiles des Webservers.
+# ─────────────────────────────────────────────────────────────
+title: Datenrichtlinie
+intro: Wie verwenden wir Deine Daten? Hier findest Du alle Hinweise zum Datenschutz bei AEGEE-Aachen.
+english_note: This privacy policy is only available in German.
+
+contact_title: Ansprechpartner
+contact_address: |-
+  AEGEE-Aachen e.V.
+  Templergraben 55
+  52062 Aachen
+contact_text: |-
+  Vertretungsberechtigt sind die auf der Seite „Unsere Gesichter“ im Abschnitt [Vorstand](/team/#vorstand) eingetragenen natürlichen Personen.
+
+  Die datenschutzbeauftragte Person ist unter privacy@aegee-aachen.org zu erreichen.
+
+systems_title: Datenverarbeitende Systeme
+systems:
+  - title: Google Forms (Mitgliedsantrag)
+    text: |-
+      Für den Mitgliedsantrag nutzen wir ein Formular des Dienstes Google Forms. Die Daten, die Du in das Formular einträgst, werden auf Servern von Google gespeichert und anschließend vom Vorstand in die Mitgliederdatenbank übernommen. Das Formular wird erst geöffnet, wenn Du auf der Seite „Mitglied werden“ auf den entsprechenden Button klickst.
+  - title: Google GSuite for Non-Profits / Google Drive
+    text: |-
+      Bei AEGEE-Aachen benutzen wir für die Aufgaben des Tagesgeschäfts Google GSuite for Non-Profits.
+
+      Im Rahmen unserer Arbeit dokumentieren und protokollieren wir die Treffen auf dieser Plattform, d. h. dass ggf. Vor- und Nachname von Anwesenden sowie in den Treffen besprochene Informationen auf den Servern von Google gespeichert werden.
+
+      Wir stellen unseren Mitgliedern bei Bedarf eine @aegee-aachen.org-E-Mail-Adresse mit einem Account für diese Plattform zur Verfügung. Der Account bleibt Eigentum von AEGEE-Aachen e.V. und darf ausschließlich für Zwecke im Rahmen der Vereinsarbeit, d. h. ausdrücklich nicht für private Zwecke, verwendet werden.
+
+      - Du stimmst zu, nur Dateien ins Drive zu laden, deren Urheberrechte Du besitzt.
+      - Alle Rechte an den Dateien, die Du ins Drive lädst, trittst Du an AEGEE-Aachen ab.
+      - Personenbezogene Daten dürfen nur mit ausdrücklicher Erlaubnis der Person im Drive gespeichert werden (z. B. Anwesenheitsliste in Protokollen).
+
+      Abweichend von unseren Datenschutzbedingungen gelten für alle benutzten Google-Produkte andere Datenschutzrichtlinien, die auf [dieser Seite](https://policies.google.com/?hl=de) eingesehen werden können.
+  - title: Vereinsinternes Intranet
+    text: Für die Vereinsarbeit nutzen wir ein Intranet. Für die Nutzung benötigst Du einen @aegee-aachen.org-Account, der mit unserem Drive verbunden ist.
+
+data_title: Welche personenbezogenen Daten erfassen wir?
+data:
+  - title: In der Mitgliederdatenbank
+    items: |-
+      - Mitgliedsnummer, ggf. Nummer der Mitgliedskarte
+      - Vor- und Nachname
+      - Eintrittsdatum
+      - Kontaktinformationen (E-Mail, Telefonnummer)
+      - Hochschulzugehörigkeit und Studiengang
+      - Finanzielle Daten (Bankverbindung, Einzugszeitraum, Mahnungen)
+      - Adresse, Geburtsdatum, Staatsangehörigkeit, Geschlecht, ggf. Ausweisnummer
+      - Positionen und Tätigkeiten im Verein
+      - Falls hochgeladen: Profilfoto
+  - title: In der Ehemaligendatenbank
+    items: |-
+      - Vor- und Nachname
+      - Kontaktinformationen (E-Mail, Telefonnummer)
+      - Eintritts- und Austrittsdatum
+      - ggf. belegte Positionen innerhalb des Vereins
+  - title: In der Veranstaltungsdatenbank
+    items: |-
+      - Alle generierten Daten zu der Veranstaltung
+      - Verknüpfung der Personen, die daran mitgewirkt haben
+      - Helferlisten, in die Du Dich einträgst
+  - title: In der Tutorendatenbank
+    items: |-
+      - Personenbezogene Daten aus dem Anmeldeformular
+      - Einordnung in Tutorengruppen sowie ggf. ein Kommentar / eine Bewertung
+  - title: In der Erasmusdatenbank
+    items: |-
+      - Personenbezogene Daten aus dem Anmeldeformular für das sog. HOMIE-Group-Programm
+      - Alle Daten aus sämtlichen Anmeldungen für AEGEE-Aachen-Veranstaltungen
+
+register_title: Verarbeitungsverzeichnis
+register_intro: Was geschieht mit Deinen Daten bei AEGEE-Aachen?
+register_columns: ["#", "Verantw.", "Zweck", "Betroffenengruppen", "Datenkategorien", "Empfänger", "Übermittlung in Drittstaaten", "Löschfrist"]
+register_groups:
+  - number: "10"
+    title: In Bezug auf die Mitgliedschaft an sich
+    rows:
+      - { nr: 10a, responsible: Vorstand, purpose: Mitgliedermanagement, subjects: Mitglieder, data: "Persönliche Daten, Bankverbindung", recipients: Vorstand, third_country: nicht geplant, deletion: nach Beendigung der Mitgliedschaft }
+      - { nr: 10b, responsible: Vorstand, purpose: Ehemaligenmanagement, subjects: Ehemalige Mitglieder, data: "Name, Kontakt, Informationen zur Mitgliedschaft", recipients: Mitglieder auf Anfrage, third_country: nicht geplant, deletion: nach formlosem Austritt aus dem Ehemaligenregister }
+      - { nr: "", responsible: Vorstand, purpose: Interne Kommunikation, subjects: Ehemalige und aktive Mitglieder, data: "Vor- und Nachname, Kontaktmittel (E-Mail oder Telefonnummer)", recipients: Alle Mitglieder auf Abruf, third_country: nicht geplant, deletion: wie 10a bzw. 10b }
+  - number: "11"
+    title: In Bezug auf die aktive Arbeit im Verein
+    rows:
+      - { nr: "", responsible: Alle Betroffenen, purpose: Interne Kommunikation, subjects: "Alle Mitglieder, die eine @aegee-aachen.org-E-Mail-Adresse haben", data: "Alle Daten, die bei Google GSuite hinterlegt sind (Vor- und Nachname, ggf. ergänzte Daten wie Foto)", recipients: "Öffentlich sichtbar, Google", third_country: nicht geplant, deletion: wie 10 }
+      - { nr: "", responsible: Alle Betroffenen, purpose: Datenaustausch, subjects: "Alle Mitglieder, die eine @aegee-aachen.org-E-Mail-Adresse haben", data: "Freigegebene Daten in „Google Drive“", recipients: "Öffentlich sichtbar, Google", third_country: nicht geplant, deletion: wie 10 }
+      - { nr: "", responsible: Alle Betroffenen, purpose: Selbstverwaltung, subjects: "Alle Mitglieder, die eine @aegee-aachen.org-E-Mail-Adresse haben", data: Alle in der Datenbank vorhandenen Daten, recipients: Betroffene selbst, third_country: nicht geplant, deletion: wie 10 }
+      - { nr: "", responsible: Vorstand, purpose: Veranstaltungsmanagement, subjects: Alle Mitglieder, data: "Informationen zu geplanten und durchgeführten Veranstaltungen inkl. Organisatoren etc.", recipients: Vorstand, third_country: nicht geplant, deletion: wie 10 }
+  - number: "12"
+    title: In Bezug auf den Dachverband AEGEE-Europe
+    rows:
+      - { nr: "", responsible: Vorstand, purpose: Satzungsgemäße Verpflichtungen, subjects: Mitglieder, data: Vor- und Nachname, recipients: AEGEE-Europe, third_country: lt. Datenschutzregelungen von AEGEE-Europe, deletion: lt. Datenschutzregelungen von AEGEE-Europe }
+  - number: "13"
+    title: In Bezug auf Erasmusarbeit
+    rows:
+      - { nr: "", responsible: Arbeitsstab und Projektverantwortliche, purpose: Erasmusaktivitäten, subjects: Erasmus-Studierende, data: Informationen zur Person und Kontaktdaten, recipients: "Vorstand, Arbeitsstab und Projektverantwortliche im Rahmen der Vereinsarbeit", third_country: nicht geplant, deletion: "5 Jahre für Full-Degree-Studierende, 2 Jahre für Austausch-Studierende" }
+      - { nr: "", responsible: Arbeitsstab und Projektverantwortliche, purpose: Tutorenprogramm, subjects: Erasmus-Tutoren, data: Informationen zur Person und Kontaktdaten, recipients: "Vorstand, Arbeitsstab und Projektverantwortliche im Rahmen der Vereinsarbeit", third_country: nicht geplant, deletion: 5 Jahre }
+  - number: "14"
+    title: In Bezug auf Veranstaltungen
+    rows:
+      - { nr: "", responsible: Projektverantwortliche, purpose: Teilnehmermanagement, subjects: "Teilnehmende, die sich zu Veranstaltungen anmelden", data: "Persönliche Daten, Kontaktdaten, relevante Daten für die Durchführung der Veranstaltung (bspw. Angaben zur Ernährung und Allergien, wenn Verpflegung gestellt wird)", recipients: "Projektverantwortliche, Vorstand, Arbeitsstab, außerdem ggf. Öffentlichmachung des Namens (bspw. durch Druck von Namensschildern)", third_country: nicht geplant, deletion: 1 Jahr }

@@ -1,0 +1,11 @@
+{#- Header for inner pages. Expects: headerTitle, headerText (markdown, optional) -#}
+<header class="masthead masthead-small" style="--hero: url('{{ home.hero_image | url }}')">
+  <div class="container masthead-content">
+    <h1>{{ headerTitle }}</h1>
+    <hr>
+    {%- if headerText %}
+    <div class="masthead-text">{{ headerText | md | safe }}</div>
+    {%- endif %}
+  </div>
+</header>
+{% include "partials/zigzag.njk" %}

@@ -1,0 +1,22 @@
+---
+permalink: /404.html
+pageKey: notfound
+lang: de
+layout: layouts/base.njk
+eleventyExcludeFromCollections: true
+title: "404"
+---
+{%- set headerTitle = "404" %}
+{%- set headerText = "" %}
+{% include "partials/page-header.njk" %}
+<section class="section text-center">
+  <div class="container narrow">
+    <h2 class="section-heading">{{ ui.not_found_title.de }}</h2>
+    <p>{{ ui.not_found_text.de }}</p>
+    <p><a class="btn btn-primary" href="/">{{ ui.to_home.de }}</a></p>
+    <hr>
+    <h2 class="section-heading" lang="en">{{ ui.not_found_title.en }}</h2>
+    <p lang="en">{{ ui.not_found_text.en }}</p>
+    <p><a class="btn btn-outline" href="/en/" lang="en">{{ ui.to_home.en }}</a></p>
+  </div>
+</section>

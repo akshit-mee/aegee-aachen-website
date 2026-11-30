@@ -1,0 +1,56 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: privacy
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ privacy.title }}"
+---
+{%- set headerTitle = privacy.title %}
+{%- set headerText = privacy.intro %}
+{% include "partials/page-header.njk" %}
+
+<section class="section legal-text" {% if lang != "de" %}lang="de"{% endif %}>
+  <div class="container narrow">
+    {%- if lang != "de" %}<p class="note" lang="en">{{ privacy.english_note }}</p>{% endif %}
+
+    <h2>{{ privacy.contact_title }}</h2>
+    {{ privacy.contact_address | md | safe }}
+    {{ privacy.contact_text | md | safe }}
+
+    <h2>{{ privacy.systems_title }}</h2>
+    {%- for s in privacy.systems %}
+    <h3>{{ s.title }}</h3>
+    {{ s.text | md | safe }}
+    {%- endfor %}
+
+    <h2>{{ privacy.data_title }}</h2>
+    {%- for d in privacy.data %}
+    <h3>{{ d.title }}</h3>
+    {{ d.items | md | safe }}
+    {%- endfor %}
+
+    <h2>{{ privacy.register_title }}</h2>
+    <p>{{ privacy.register_intro }}</p>
+  </div>
+  <div class="container">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="{{ privacy.register_title }}">
+      <table class="register-table">
+        <thead>
+          <tr>{% for c in privacy.register_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {%- for g in privacy.register_groups %}
+          <tr class="group-row"><th scope="rowgroup" colspan="{{ privacy.register_columns | length }}">{{ g.number }} – {{ g.title }}</th></tr>
+          {%- for r in g.rows %}
+          <tr>
+            <td>{{ r.nr }}</td><td>{{ r.responsible }}</td><td>{{ r.purpose }}</td><td>{{ r.subjects }}</td>
+            <td>{{ r.data }}</td><td>{{ r.recipients }}</td><td>{{ r.third_country }}</td><td>{{ r.deletion }}</td>
+          </tr>
+          {%- endfor %}
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

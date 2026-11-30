@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────────────────────
+#  Seite "Mitglied werden".
+#  Den Link zum Google-Formular trägst Du unter "Allgemeine Infos" ein.
+# ─────────────────────────────────────────────────────────────
+title:
+  de: Mitglied werden!
+  en: Join us!
+intro:
+  de: Hier geht's zum Anmeldeformular. Noch unsicher? Komm zum Stammtisch! Montags um 19.00 Uhr in der Elisabethstr. 16 kannst Du uns kennenlernen!
+  en: Wanna become a member? The membership form is right below! Still not sure? Visit us at our weekly meeting ("Stammtisch") every Monday at 7 pm at Elisabethstr. 16 – we are looking forward to meeting you!
+
+form_title:
+  de: Jetzt Mitglied werden!
+  en: Become a member now!
+form_text:
+  de: Die Anmeldung läuft über ein kurzes Online-Formular (Google Forms). Es öffnet sich in einem neuen Tab.
+  en: You can sign up with a short online form (Google Forms). It opens in a new tab.
+form_button:
+  de: Zum Anmeldeformular
+  en: Open the membership form
+form_missing:
+  de: "Das Anmeldeformular ist gerade nicht verfügbar. Schreib uns einfach eine E-Mail:"
+  en: "The membership form is currently unavailable. Just send us an email:"
+
+fee_title:
+  de: Mitgliedsbeitrag
+  en: Membership Fee
+fee_text:
+  de: |-
+    Der Jahresbeitrag beträgt **25 €** und ist jeweils nach Beitritt zum 1.4. oder 1.10. für 12 Monate zu entrichten. Die Mitgliedschaft kann schriftlich, jeweils zum Ende jeden Monats, gekündigt werden. Kündigt das Mitglied, wird der Mitgliedsbeitrag nicht erstattet.
+
+    Der Mitgliedsbeitrag kann beim Stammtisch bezahlt oder auf das Konto von AEGEE-Aachen e.V. überwiesen werden. Genauere Anweisungen findest Du in Deiner Bestätigungs-E-Mail.
+  en: |-
+    The annual fee is **25 €** and is due for 12 months after joining, on 1 April or 1 October. Membership can be cancelled in writing at the end of any month. If a member cancels, the membership fee is not refunded.
+
+    The fee can be paid at the weekly meeting or by bank transfer to the account of AEGEE-Aachen e.V. You will find detailed instructions in your confirmation email.
+
+merch_title:
+  de: AEGEE-Aachen T-Shirt und Beutel
+  en: AEGEE-Aachen T-Shirt and Bag
+merch_text:
+  de: Was wäre ein AEGEE-Aachen-Mitglied ohne ein wunderschönes „I bear you“-Shirt oder einen wunderschönen Jutebeutel mit unserem Bärchen-Logo? :) Du als kommendes Neumitglied kannst das T-Shirt für läppische 4 € (statt 5 €) und den Beutel für lediglich 1 € (statt 2 €) kriegen.
+  en: What would an AEGEE-Aachen member be without a beautiful “I bear you” shirt or a lovely tote bag with our little bear logo? :) As a new member you can get the T-shirt for just 4 € (instead of 5 €) and the bag for only 1 € (instead of 2 €).
+merch_button:
+  de: Merch bestellen
+  en: Order merch
+
+consent_title:
+  de: Einverständniserklärungen
+  en: Declarations of Consent
+consent_text:
+  de: |-
+    Mit dem Absenden des Anmeldeformulars bestätige ich, dass ich die [Satzung von AEGEE-Aachen](/assets/uploads/satzung.pdf) zur Kenntnis genommen habe, sie anerkenne und den Vereinszweck unterstütze. Ich versichere hiermit, alle Angaben nach bestem Wissen und Gewissen gemacht zu haben, und verpflichte mich, bei Änderungen den Verein darüber zu informieren.
+
+    Ich habe die [Datenschutzerklärung](/datenschutz/) gelesen und akzeptiere sie. Ich bin damit einverstanden, dass für die Dauer meiner Mitgliedschaft meine Daten zur elektronischen Verarbeitung bei AEGEE-Aachen und AEGEE-Europe gespeichert werden.
+  en: |-
+    By submitting the membership form I confirm that I have read the [statutes of AEGEE-Aachen](/assets/uploads/satzung.pdf) (German), that I accept them and support the purpose of the association. I assure that all information I have given is true to the best of my knowledge, and I will inform the association of any changes.
+
+    I have read and accept the [privacy policy](/en/privacy/). I agree that my data will be stored for electronic processing by AEGEE-Aachen and AEGEE-Europe for the duration of my membership.

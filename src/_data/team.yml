@@ -1,0 +1,129 @@
+# ─────────────────────────────────────────────────────────────
+#  "Unsere Gesichter" — Vorstand, Arbeitsstab, Advisory Board, Schirmherren.
+#  Am einfachsten über Pages CMS ("Vorstand & Team") bearbeiten.
+#
+#  Pro Gruppe:  title, intro, email (optional), color, people
+#  Pro Person:  name, role (de/en), photo (optional), text (optional, z. B. Zitat)
+#  Ohne Foto werden automatisch die Initialen angezeigt.
+#  is_board: true  → diese Personen stehen automatisch im Impressum
+#                    ("Vertreten durch den Vorstand").
+# ─────────────────────────────────────────────────────────────
+title:
+  de: Unsere Gesichter
+  en: Our Faces
+intro:
+  de: Hinter AEGEE-Aachen stehen viele engagierte Menschen. Hier stellen wir Dir unser Team vor.
+  en: AEGEE-Aachen is run by many dedicated people. Meet our team.
+
+groups:
+  - id: vorstand
+    is_board: true
+    color: blue
+    email: vorstand@aegee-aachen.org
+    title:
+      de: Unser Vorstand
+      en: The Board
+    intro:
+      de: Der Vorstand vertritt unseren Verein nach außen und kümmert sich um die strukturelle Unterstützung der Vereinsangelegenheiten im Tagesgeschäft. Anfragen jeglicher Art an die Vereinsführung können an diese Adresse gestellt werden.
+      en: The board represents our association and takes care of structural and administrative tasks. Any inquiries are welcome at this address.
+    people:
+      - name: Iliya Kanev
+        role: { de: President, en: President }
+        photo: /assets/img/profiles/Iliya.jpg
+      - name: Parikshit Arora
+        role: { de: Secretary, en: Secretary }
+        photo: /assets/img/profiles/Parikshit.jpg
+      - name: Loic Meunier
+        role: { de: Treasurer, en: Treasurer }
+        photo: /assets/img/profiles/Loic.jpg
+      - name: Emre Caner Kupeli
+        role: { de: Board Member, en: Board Member }
+        photo: /assets/img/profiles/Emre.jpg
+      - name: Ekin Dalakli
+        role: { de: Board Member, en: Board Member }
+        photo: /assets/img/profiles/Ekin.jpg
+      - name: Veysel Enes Caliskan
+        role: { de: Board Member, en: Board Member }
+        photo: /assets/img/profiles/Veysel.jpg
+
+  - id: arbeitsstab
+    is_board: false
+    color: red
+    email: stab@aegee-aachen.org
+    title:
+      de: Der Arbeitsstab
+      en: Content Committee
+    intro:
+      de: Der Arbeitsstab unterstützt unsere Mitglieder bei der Projektarbeit. Projektbezogene Anfragen finden unter dieser Adresse eine schnelle Antwort.
+      en: The Content Committee supports our members in their work on projects. Any questions related to current projects will find a quick answer at this address.
+    people:
+      - name: Wisam Nassar
+        role: { de: Marketing Executive, en: Marketing Executive }
+        photo: ""
+      - name: Leon Kogel
+        role: { de: Content Executive, en: Content Executive }
+        photo: /assets/img/profiles/leon.jpg
+      - name: Fabian Hahn
+        role: { de: Human Resources Executive, en: Human Resources Executive }
+        photo: ""
+      - name: Nicolai Christians
+        role: { de: Erasmus Executive, en: Erasmus Executive }
+        photo: ""
+
+  - id: advisory-board
+    is_board: false
+    color: yellow
+    email: advisory@aegee-aachen.org
+    title:
+      de: Advisory Board
+      en: Advisory Board
+    intro:
+      de: Das Advisory Board ist eine Gruppe erfahrener AEGEE-Urgesteine, denen unsere Mitglieder besonderes Vertrauen aussprechen. Sie stehen unseren Mitgliedern bei Fragen mit ihrer Erfahrung zur Seite und stellen einen Ansprechpartner dar, der bei Konflikten vermitteln kann. Für Ratschläge und Anfragen kann man sich an diese Adresse wenden.
+      en: The Advisory Board is a group of experienced and trusted AEGEE oldies. They assist our members with any questions they might have and act as mediators in conflicts. Any inquiries can be directed to this address.
+    people:
+      - name: Oliver Kokron
+        photo: /assets/img/profiles/oli.jpg
+      - name: Paul Fischer
+        photo: /assets/img/profiles/Paul.jpg
+      - name: Bent Butzke
+        photo: /assets/img/profiles/bent.jpg
+      - name: Manuel Breuer
+        photo: /assets/img/profiles/manuel.jpg
+      - name: Gesa Pauli
+        photo: /assets/img/profiles/gesa.png
+
+  - id: schirmherren
+    is_board: false
+    color: green
+    email: ""
+    title:
+      de: Unsere Schirmherren
+      en: Our Patrons
+    intro:
+      de: "Mit unserer Arbeit bringen wir Menschen aus ganz Europa zusammen. Demokratie, Toleranz, Aufgeschlossenheit – für diese Werte stehen wir ein. Ganz besonders stolz sind wir daher auf unsere Schirmherren, die sich dieser Vision anschließen:"
+      en: "With our work we bring together people from all over Europe. Democracy, tolerance, open-mindedness – these are the values we stand for. We are therefore especially proud of our patrons, who share this vision:"
+    people:
+      - name: Martin Schulz
+        role:
+          de: Ehemaliger Präsident des Europaparlamentes
+          en: Former President of the European Parliament
+        photo: /assets/img/profiles/schulz.png
+        text:
+          de: "„Grenzenlos denken, europäisch handeln, Verantwortung übernehmen, diese Worte erfahren durch die ehrenamtlich arbeitenden Studentinnen und Studenten von AEGEE eine praktische Umsetzung, die vorbildhaft für alle wahren Europäer ist. Die AEGEE verbindet Studierende unterschiedlichster Nationen und eint sie in ihrem Streben nach einer gemeinsamen europäischen Identität. Das große Engagement der AEGEE Aachen schätze ich als wichtigen Beitrag für dieses gemeinsame Ziel, dementsprechend freue ich mich auch über die neue Internetpräsentation von AEGEE-Aachen. In der Hoffnung, dass sich weitere junge Leute für AEGEE und das Engagement für Europa begeistern werden, wünsche ich Euch weiterhin viel Erfolg für Eure weiteren Aktivitäten.“"
+          en: ""
+      - name: Prof. Dr. Hans-Jörg Sigwart
+        role:
+          de: Professor für Politische Wissenschaft an der RWTH Aachen
+          en: Professor of Political Science at RWTH Aachen University
+        photo: /assets/img/profiles/sigwart.jpg
+        text:
+          de: Hans-Jörg Sigwart leitet den Lehrstuhl für Politische Theorie und Ideengeschichte.
+          en: Hans-Jörg Sigwart holds the Chair of Political Theory and History of Ideas.
+      - name: Prof. Dr. Marcus Baumann
+        role:
+          de: Rektor der FH Aachen
+          en: Rector of FH Aachen University of Applied Sciences
+        photo: ""
+        text:
+          de: Marcus Baumann ist als Rektor der FH Aachen seit Ende 2017 unser Schirmherr.
+          en: As Rector of FH Aachen, Marcus Baumann has been our patron since late 2017.

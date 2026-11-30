@@ -1,0 +1,112 @@
+# ─────────────────────────────────────────────────────────────
+#  Aktivitäten — erscheinen als Kacheln auf der Startseite (short)
+#  und als farbige Abschnitte auf der Seite "Neues und Aktivitäten" (long).
+#  icon:  Name eines Font-Awesome-Icons, z. B. globe, heart, users, music
+#         (Liste: https://fontawesome.com/search?ic=free)
+#  color: blue | yellow | green | red | purple
+# ─────────────────────────────────────────────────────────────
+intro_title:
+  de: Lokale Aktivitäten
+  en: Local Activities
+intro_text:
+  de: Wir **bereichern das Aachener Studierendenleben** in vielerlei Hinsicht. Was wir so tun, findest Du auf dieser Seite.
+  en: We **enrich student life in Aachen** in many ways. On this page you can find out what we like to do.
+
+events_title:
+  de: Was steht an?
+  en: Upcoming Events
+events_text:
+  de: Alle aktuellen Events, Ausflüge und Aktionen posten wir auf Instagram und Facebook – folge uns, damit Du nichts verpasst!
+  en: We post all upcoming events, trips and activities on Instagram and Facebook – follow us so you don't miss anything!
+regular_title:
+  de: Regelmäßige Termine
+  en: Regular Meetings
+
+items:
+  - id: erasmus
+    icon: globe
+    color: red
+    title:
+      de: Erasmusarbeit
+      en: Working with Erasmus
+    short:
+      de: Wir bilden Erasmustutoren aus und begleiten Internationals während ihrer Zeit in Aachen.
+      en: We train Erasmus tutors and accompany Internationals during their stay in Aachen.
+    long:
+      de: In Aachen sind wir die lokale Erasmusinitiative der FH und organisieren über das ganze Semester verteilt Events für Erasmusstudierende. Dafür suchen wir immer nach motivierten Studierenden, die mit uns zusammen den neu angekommenen Erasmusstudierenden dabei helfen, eine schöne Zeit in Aachen zu haben. Uns findet man auch auf Facebook und Instagram, dort sind alle unsere Veranstaltungen zu finden.
+      en: In Aachen, we are the local Erasmus initiative of the FH and organize events for Erasmus students during the whole semester. We're always looking for motivated students who want to join us in helping incoming Erasmus students to have a great time in Aachen. Of course, we are also on Facebook and Instagram, where you can find all of our events.
+
+  - id: summer-universities
+    icon: paper-plane
+    color: yellow
+    title:
+      de: Summer Universities
+      en: Summer Universities
+    short:
+      de: Unsere Mitglieder reisen durch ganz Europa – wir nehmen jedes Jahr etwa 20 Europäer bei uns auf.
+      en: Our members travel all over Europe – we host about 20 Europeans every year.
+    long:
+      de: Das AEGEE-Netzwerk bietet jeden Sommer themenspezifische Summer Universities, rund 65 jedes Jahr. Lust, 2 Wochen im Ausland für max. 14 €/Nacht zu verbringen und dabei 20 Leute aus ganz Europa kennenzulernen? Willst du italienischen Wein probieren, ehemalige Olympische Spiele ausprobieren, russische Städte entdecken oder extreme Gefühle in Serbien erleben? Dann ist das hier genau das Richtige für dich!
+      en: The network of AEGEE offers about 65 different Summer Universities on specific topics every summer. You feel like spending 2 weeks abroad for no more than 14 €/night and meeting 20 people from all over Europe? You want to try Italian wine, check out former Olympic games, explore Russian cities or experience extreme feelings in Serbia? Then this is exactly the right thing for you!
+
+  - id: self-development
+    icon: graduation-cap
+    color: green
+    title:
+      de: Self Development
+      en: Self-Development
+    short:
+      de: Wir unterstützen unsere Mitglieder aktiv bei ihrer persönlichen Weiterentwicklung.
+      en: We actively support our members in their personal development.
+    long:
+      de: |-
+        Du möchtest deine persönlichen Fähigkeiten weiterentwickeln und auch gleichzeitig reisen? Bei AEGEE ist alles möglich, ob in Aachen selber oder irgendwo in Europa mit Menschen, die die gleichen Ziele verfolgen wie Du. Wir bieten unseren Mitgliedern die Möglichkeit, Workshops und Trainings zu besuchen, diese können auch mehrtägig sein.
+
+        Durch diese Trainings verbesserst du nicht nur deine Kenntnisse für dein Berufsleben, sondern kannst ganz besonders für dich selbst und deine Vereinsarbeit Wunder bewirken, denn vor allem geben wir die Möglichkeit, das Gelernte aktiv anzuwenden.
+
+        Bei uns hast du die Möglichkeit, von Tag 1 aktiv mit dabei zu sein, deine Ideen umzusetzen und Verantwortung zu übernehmen. Wir wollen jedes Mitglied dabei unterstützen, sich in Projekte einzubinden und sich zu verbessern.
+      en: |-
+        You want to improve your personal skills and travel at the same time? With AEGEE everything is possible, in Aachen or somewhere else in Europe, with people pursuing the same goals as you. To our members we offer workshops and trainings, some of them lasting for several days.
+
+        In these trainings you do not only improve your knowledge for professional life, but you can also work miracles for yourself and your association, because we give you the opportunity to actively apply your skills.
+
+        With us you can participate from day 1 by putting your ideas into practice and taking over responsibility. We want to encourage every member to improve and get involved in projects.
+
+  - id: politische-bildung
+    icon: comments
+    color: purple
+    title:
+      de: Politische Bildung
+      en: Political Education
+    short:
+      de: Mit unseren Veranstaltungen tragen wir zur politischen Bildung und Aufklärung bei.
+      en: Through our events we give information and contribute to political education.
+    long:
+      de: AEGEE-Aachen bietet deutschen und internationalen Studierenden die Möglichkeit, über politische und gesellschaftliche Probleme zu diskutieren. Wir organisieren Veranstaltungen, bei denen du dich über andere Länder, ihre Probleme und ihren Standpunkt zu bestimmten politischen Themen informieren kannst. Unser Netzwerk bietet regelmäßig Konferenzen an und bietet ein breites Spektrum an thematischen Arbeiten auf europäischer Ebene.
+      en: AEGEE-Aachen gives German and international students the opportunity to discuss political and social issues. We organize events where you can learn about other countries, their problems and their point of view on certain political topics. Our network regularly offers conferences and a wide range of work on different topics on a European level.
+
+  - id: gesellschaftlicher-fortschritt
+    icon: thumbs-up
+    color: blue
+    title:
+      de: Gesellschaftlicher Fortschritt
+      en: Societal Progress
+    short:
+      de: Wir treten mit unseren Veranstaltungen für eine weltoffene Gesellschaft ein – in Aachen und in ganz Europa.
+      en: Our events call for an open-minded society – in Aachen and all over Europe.
+    long:
+      de: AEGEE befähigt Studierende und junge Menschen in Europa, eine aktive Rolle in der Gesellschaft zu übernehmen. Wir schaffen einen Raum für Dialog und Lernmöglichkeiten und fungieren als deren Vertreter gegenüber den Entscheidungsträgern. Schon sehr früh war AEGEE ein wichtiger Lobbyist für die Einführung des ERASMUS-Programms. Mit der Öffnung der Grenzen zu Osteuropa haben wir unser Netzwerk auf diese Regionen ausgeweitet, mit dem Ziel, junge Menschen aus ganz Europa zusammenzubringen. AEGEE ist bestrebt, den Dialog zwischen allen Ländern zu fördern, um Konflikte zu überwinden und das gegenseitige Verständnis zu fördern. Derzeit ist unser Netzwerk beteiligt und fördert den Dialog zwischen Armenien und der Türkei im Rahmen unseres Eastern Partnership Programs.
+      en: AEGEE empowers students and young people in Europe to become active members of society. We create room for dialogue and learning opportunities and act as their supporter towards policymakers. AEGEE very early became an important lobbyist for the implementation of the ERASMUS programme. With the opening of the borders to Eastern Europe, we expanded our network to these areas and aimed to connect young people from all over Europe. AEGEE strives to encourage dialogue between all countries, to overcome conflict and nurture understanding for each other. Nowadays our network is involved in encouraging the dialogue between Armenia and Turkey as part of our Eastern Partnership Program.
+
+  - id: zusammenhalt
+    icon: heart
+    color: red
+    title:
+      de: Zusammenhalt
+      en: Team Spirit
+    short:
+      de: Als größter Studierendenverein Aachens und mit einem riesigen Netzwerk im Rücken sorgen wir dafür, dass nachhaltige Freundschaften geschlossen werden.
+      en: As the largest student association in Aachen and with a huge network behind us we cultivate lasting friendships.
+    long:
+      de: AEGEE setzt die Idee eines vereinten Europas um, indem wir 13.000 Studierende aus 40 verschiedenen Ländern zusammenbringen. Werde Teil unseres Netzwerks mit über 13.000 Mitgliedern und habe in ganz Europa auf deinen Reisen ein Dach über dem Kopf. Wir sind ja alle schließlich nur Studierende, die nicht viel Geld haben, sich aber die schönen Dinge des Lebens – das Reisen – nicht nehmen lassen wollen. Auf mehrtägigen Veranstaltungen sowie in europäischen Projekten lernt man viele junge Menschen aus ganz Europa gut kennen und baut sich einen Freundeskreis in ganz Europa auf! Durch die regelmäßigen europäischen Events wirst du schnell deinen Freundeskreis auf die europäische Ebene erweitern.
+      en: AEGEE puts the idea of a unified Europe into practice by connecting 13,000 students from 40 different countries. Become part of our network with over 13,000 members and have a roof over your head on your travels all over Europe. After all, we are all just students who don’t have much money but insist on experiencing the beautiful things of life – travelling. At multi-day events and in European projects you get to know many young people from all over Europe and form friendships everywhere! By attending European events regularly, you will quickly expand your circle of friends to a European level.

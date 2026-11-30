@@ -1,0 +1,102 @@
+# Builds the website and publishes it after every change (e.g. a "Save" in Pages CMS).
+#
+# 1) GitHub Pages preview  → https://<user>.github.io/<repo>/   (on by default)
+#    One-time: GitHub → Settings → Pages → Source: "GitHub Actions".
+#    To switch it off later: add repository variable PAGES_PREVIEW = false.
+#
+# 2) Real website on the AEGEE-Aachen Apache server (runs once DEPLOY_HOST is set).
+#    GitHub → Settings → Secrets and variables → Actions:
+#      Variables:  DEPLOY_METHOD  = "ssh" (rsync over SSH, recommended) or "ftp"
+#                  DEPLOY_HOST    = e.g. aegee-aachen.org
+#                  DEPLOY_USER    = login user name
+#                  DEPLOY_PATH    = web root on the server, e.g. /var/www/aegee-aachen.org/   (FTP: e.g. /htdocs/)
+#                  DEPLOY_PORT    = optional (default 22 for SSH, 21 for FTP)
+#      Secrets:    DEPLOY_SSH_KEY = private SSH key (for "ssh")
+#                  DEPLOY_PASSWORD = password (for "ftp")
+
+name: Build & deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+  schedule:
+    - cron: "0 4 1 1 *" # 1 January: rebuild so the © year in the footer updates
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  # ─────────────── GitHub Pages preview ───────────────
+  pages:
+    if: vars.PAGES_PREVIEW != 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PATH_PREFIX: /${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # ─────────────── Real website (Apache server) ───────────────
+  server:
+    if: vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+
+      - name: Deploy via rsync/SSH
+        if: vars.DEPLOY_METHOD != 'ftp'
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          USER: ${{ vars.DEPLOY_USER }}
+          DEST: ${{ vars.DEPLOY_PATH }}
+          PORT: ${{ vars.DEPLOY_PORT || '22' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # No --delete: other files on the server (old uploads, erasmus pages, …) stay untouched.
+          rsync -rlvz --checksum \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
+            _site/ "$USER@$HOST:$DEST"
+
+      - name: Deploy via FTP
+        if: vars.DEPLOY_METHOD == 'ftp'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ vars.DEPLOY_HOST }}
+          username: ${{ vars.DEPLOY_USER }}
+          password: ${{ secrets.DEPLOY_PASSWORD }}
+          port: ${{ vars.DEPLOY_PORT || '21' }}
+          protocol: ftps
+          local-dir: ./_site/
+          server-dir: ${{ vars.DEPLOY_PATH }}

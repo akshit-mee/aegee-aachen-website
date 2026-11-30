@@ -1,0 +1,31 @@
+<nav class="navbar" id="mainNav" aria-label="Hauptmenü">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="{{ routes.home[lang] }}">
+      <img src="/assets/img/logo.png" alt="{{ site.name }}" width="115" height="65">
+    </a>
+    <button class="navbar-toggler" type="button" aria-expanded="false" aria-controls="navMenu">
+      <span class="sr-only">{{ ui.menu | t(lang) }}</span>
+      <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+    </button>
+    <ul class="navbar-nav" id="navMenu">
+      {%- for item in nav.items %}
+        {%- if item.page and routes[item.page] %}
+      <li><a class="nav-link{% if item.page == pageKey %} active{% endif %}" href="{{ routes[item.page][lang] }}"{% if item.page == pageKey %} aria-current="page"{% endif %}>{{ item.label | t(lang) }}</a></li>
+        {%- elif item.url %}
+      <li><a class="nav-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label | t(lang) }}</a></li>
+        {%- endif %}
+      {%- endfor %}
+      {%- if site.facebook_url %}
+      <li><a class="nav-link nav-icon" href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">{% icon "square-facebook" %}</a></li>
+      {%- endif %}
+      {%- if site.instagram_url %}
+      <li><a class="nav-link nav-icon" href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">{% icon "instagram" %}</a></li>
+      {%- endif %}
+      {%- if routes[pageKey] %}
+      <li><a class="nav-link nav-lang" href="{{ routes[pageKey][otherLang] }}" hreflang="{{ otherLang }}" lang="{{ otherLang }}" title="{{ ui.switch_language | t(lang) }}">
+        <img src="/assets/img/{{ otherLang }}.png" alt="" width="24" height="24"><span class="lang-code">{{ otherLang | upper }}</span>
+      </a></li>
+      {%- endif %}
+    </ul>
+  </div>
+</nav>
