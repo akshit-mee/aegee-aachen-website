@@ -22,6 +22,7 @@ The website of **AEGEE-Aachen e.V.** (www.aegee-aachen.org), in German and Engli
 | ⚙️ **Allgemeine Infos** | Google Form link for membership, email addresses, Stammtisch time and place, Instagram/Facebook, addresses |
 | 🏠 **Startseite** | Texts on the homepage and the big background image |
 | 🌍 **Neues & Aktivitäten** | The 6 activities (homepage tiles and activities page) and the "Was steht an?" text |
+| ✈️ **Erasmus** | The Erasmus page (replaces www.erasmus-aachen.de): info for incoming students, Social Drink, Key to Aachen brochure, tutor recruitment with the application form link |
 | ✍️ **Mitglied werden** | Membership page texts: fee, merch, consent |
 | ☰ **Menü** | Menu items |
 | ⚖️ / 🔒 **Impressum / Datenschutz** | Legal texts. **Only change these after agreeing with the board.** |
@@ -74,6 +75,7 @@ Pages CMS (web editor) ──commit──▶ GitHub repo ──GitHub Action─�
 | `/` | `/en/` | `pages/index.njk` | `home.yml`, `activities.yml` |
 | `/team/` | `/en/team/` | `pages/team.njk` | `team.yml` |
 | `/aktivitaeten/` | `/en/activities/` | `pages/activities.njk` | `activities.yml` |
+| `/erasmus/` | `/en/erasmus/` | `pages/erasmus.njk` | `erasmus.yml` |
 | `/mitglied-werden/` | `/en/join/` | `pages/join.njk` | `membership.yml` |
 | `/kontakt/` | `/en/contact/` | `pages/contact.njk` | `legal.yml`, `site.yml`, `team.yml` |
 | `/datenschutz/` | `/en/privacy/` | `pages/privacy.njk` | `privacy.yml` |
@@ -128,4 +130,9 @@ npm run check      # check internal links in _site/
 - [ ] The **merch link** (`/merch`) on the old site was dead. Add a new link in *Allgemeine Infos* or leave it empty.
 - [ ] **English translations of the membership texts** (fee and consent) are new and need checking.
 - [ ] The team data was copied from the old site (2023) and needs updating.
+- [ ] **Erasmus page:**
+  - It replaces www.erasmus-aachen.de. Point that domain at this site; the `.htaccess` already redirects its old pages.
+  - The German texts of the incoming sections and the English texts of the tutor section are new translations.
+  - The "Key to Aachen" PDF is the 2018/19 edition. Upload a newer one if there is one.
+  - Check that the tutor application Google Form is still the current one.
 - [ ] Legal texts mention the TMG, which has been replaced by the DDG since 2024. Have the Impressum disclaimer reviewed.

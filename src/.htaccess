@@ -38,6 +38,12 @@ AddType image/webp .webp
   RewriteRule ^contact\.php$ /kontakt/? [R=301,L]
   RewriteRule ^privacy\.php$ /datenschutz/? [R=301,L]
 
+  # Old erasmus-aachen.de pages (if that domain is pointed at this site later)
+  RewriteCond %{HTTP_HOST} erasmus-aachen\.de$ [NC]
+  RewriteRule ^(index\.php)?$ https://www.aegee-aachen.org/en/erasmus/ [R=301,L]
+  RewriteRule ^(incoming|erasmus_events|key2aachen)\.php$ /en/erasmus/#incoming [R=301,L,NE]
+  RewriteRule ^locals_tutorium\.php$ /erasmus/#tutor [R=301,L,NE]
+
   # Old file locations
   RewriteRule ^uploads/satzung\.pdf$ /assets/uploads/satzung.pdf [R=301,L]
   RewriteRule ^impressum/?$ /kontakt/ [R=301,L]

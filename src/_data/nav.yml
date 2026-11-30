@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 #  Hauptmenü (Reihenfolge = Reihenfolge im Menü).
-#  page: eine interne Seite (home, team, activities, join, contact, privacy)
+#  page: eine interne Seite (home, team, activities, erasmus, join, contact, privacy)
 #  url:  ODER ein externer Link (dann "page" leer lassen)
 # ─────────────────────────────────────────────────────────────
 items:
@@ -11,8 +11,8 @@ items:
     page: activities
     url: ""
   - label: { de: Erasmus, en: Erasmus }
-    page: ""
-    url: https://www.erasmus-aachen.de
+    page: erasmus
+    url: ""
   - label: { de: Mitglied werden, en: Join us! }
     page: join
     url: ""

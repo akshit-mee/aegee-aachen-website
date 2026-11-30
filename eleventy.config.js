@@ -106,7 +106,13 @@ export default function (eleventyConfig) {
     return `<span class="avatar-initials" aria-hidden="true">${escapeHtml(initials)}</span>`;
   });
 
-  async function photo(src, alt = "", cls = "", size = 240) {
+  // {% picture "/assets/img/x.png", "Alt text", "class", 770 %} – any (non-square) image,
+  // resized to the given width and half of it. Returns "" if the file is missing.
+  eleventyConfig.addAsyncShortcode("picture", async (src, alt = "", cls = "", width = 770) =>
+    photo(src, escapeHtml(alt), cls, width, [Math.round(width / 2), width], `(max-width: ${width}px) 100vw, ${width}px`)
+  );
+
+  async function photo(src, alt = "", cls = "", size = 240, widths = [size, size * 2], sizes = `${Math.round(size / 2)}px`) {
     if (!src) return "";
     if (/^https?:\/\//.test(src)) {
       return `<img src="${src}" alt="${alt}" class="${cls}" loading="lazy" decoding="async" width="${size}" height="${size}">`;
@@ -114,7 +120,7 @@ export default function (eleventyConfig) {
     const input = path.join("src", decodeURI(src));
     try {
       const metadata = await Image(input, {
-        widths: [size, size * 2],
+        widths,
         formats: ["webp", "auto"],
         outputDir: path.join(eleventyConfig.directories.output, "assets/img/generated/"),
         urlPath: "/assets/img/generated/",
@@ -122,7 +128,7 @@ export default function (eleventyConfig) {
       return Image.generateHTML(metadata, {
         alt,
         class: cls,
-        sizes: `${Math.round(size / 2)}px`, // shown at half size → sharp on retina screens
+        sizes, // avatars: shown at half size → sharp on retina screens
         loading: "lazy",
         decoding: "async",
       });

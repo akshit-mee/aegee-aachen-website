@@ -1,0 +1,96 @@
+---
+pagination: { data: langs, size: 1, alias: lang }
+pageKey: erasmus
+permalink: "{{ routes[pageKey][lang] }}"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ erasmus.title | t(lang) }}"
+  description: "{{ erasmus.intro | t(lang) }}"
+---
+{#- Erasmus page – content in src/_data/erasmus.yml (replaces www.erasmus-aachen.de) -#}
+{%- set headerTitle = erasmus.headline | t(lang) %}
+{%- set headerText = erasmus.intro | t(lang) %}
+{% include "partials/page-header.njk" %}
+
+<section class="section text-center" id="start">
+  <div class="container">
+    <div class="choice-grid">
+      <a class="choice-card bg-blue" href="#incoming">
+        <span class="service-icon text-yellow">{% icon "earth-europe" %}</span>
+        <h2>{{ erasmus.choice_incoming_title | t(lang) }}</h2>
+        <p>{{ erasmus.choice_incoming_text | t(lang) }}</p>
+        <span class="choice-arrow" aria-hidden="true">{% icon "arrow-down" %}</span>
+      </a>
+      <a class="choice-card bg-red" href="#tutor">
+        <span class="service-icon text-yellow">{% icon "house" %}</span>
+        <h2>{{ erasmus.choice_local_title | t(lang) }}</h2>
+        <p>{{ erasmus.choice_local_text | t(lang) }}</p>
+        <span class="choice-arrow" aria-hidden="true">{% icon "arrow-down" %}</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-blue text-center" id="incoming">
+  <div class="container">
+    <h2 class="section-heading">{{ erasmus.incoming_title | t(lang) }}</h2>
+    <hr>
+    <p class="lead-text">{{ erasmus.incoming_intro | t(lang) }}</p>
+    <div class="card-grid">
+      {%- for item in erasmus.incoming_items %}
+      <div class="info-box">
+        <span class="service-icon text-{{ item.color }}">{% icon item.icon %}</span>
+        <h3>{{ item.title | t(lang) }}</h3>
+        {{ item.text | t(lang) | md | safe }}
+        {%- if loop.index == 2 %}
+        <p class="btn-row">
+          {%- if site.instagram_url %}<a class="btn btn-primary" href="{{ site.instagram_url }}" target="_blank" rel="noopener">{% icon "instagram" %} Instagram</a>{% endif %}
+          {%- if site.facebook_url %}<a class="btn btn-light" href="{{ site.facebook_url }}" target="_blank" rel="noopener">{% icon "facebook" %} Facebook</a>{% endif %}
+        </p>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section bg-yellow text-center" id="key-to-aachen">
+  <div class="container narrow">
+    <span class="service-icon">{% icon "key" %}</span>
+    <h2 class="section-heading">{{ erasmus.key_title | t(lang) }}</h2>
+    <hr>
+    <p class="lead-text">{{ erasmus.key_text | t(lang) }}</p>
+    {%- if erasmus.key_pdf %}
+    <a class="btn btn-xl btn-dark" href="{{ erasmus.key_pdf }}">{% icon "file-arrow-down" %} {{ erasmus.key_button | t(lang) }}</a>
+    {%- endif %}
+  </div>
+</section>
+{% include "partials/zigzag.njk" %}
+
+<section class="section" id="tutor">
+  <div class="container">
+    <div class="narrow text-center">
+      <span class="service-icon text-red">{% icon "user-group" %}</span>
+      <h2 class="section-heading">{{ erasmus.tutor_title | t(lang) }}</h2>
+      <hr>
+      <p class="lead-text">{{ erasmus.tutor_tagline | t(lang) }}</p>
+      {%- if erasmus.tutor_image %}
+      <div class="feature-image">{% picture erasmus.tutor_image, "", "", 490 %}</div>
+      {%- endif %}
+    </div>
+    <div class="narrow lead-text">{{ erasmus.tutor_text | t(lang) | md | safe }}</div>
+    {%- if erasmus.tutor_gallery and erasmus.tutor_gallery.length %}
+    <div class="gallery">
+      {%- asyncEach img in erasmus.tutor_gallery %}
+      <figure>{% picture img, "", "", 770 %}</figure>
+      {%- endeach %}
+    </div>
+    {%- endif %}
+    <p class="btn-row">
+      {%- if erasmus.tutor_form_url %}<a class="btn btn-xl btn-primary" href="{{ erasmus.tutor_form_url }}" target="_blank" rel="noopener">{{ erasmus.tutor_button | t(lang) }} {% icon "arrow-up-right-from-square" %}</a>{% endif %}
+    </p>
+    <p class="text-center more-link">{{ erasmus.tutor_more | t(lang) }} <a href="{{ routes.join[lang] }}">{{ erasmus.tutor_more_button | t(lang) }} →</a></p>
+  </div>
+</section>

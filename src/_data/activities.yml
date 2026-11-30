@@ -26,6 +26,7 @@ items:
   - id: erasmus
     icon: globe
     color: red
+    page: erasmus   # optional: shows a "Mehr erfahren" button to this page
     title:
       de: Erasmusarbeit
       en: Working with Erasmus

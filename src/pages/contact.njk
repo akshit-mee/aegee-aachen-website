@@ -18,8 +18,8 @@ eleventyComputed:
         <h2>{{ site.name }}</h2>
         <p>{{ site.address.street }}<br>{{ site.address.city }}</p>
         <p>{{ ui.email | t(lang) }}: {{ site.email_info }}<br>
-          <a href="{{ site.url }}">{{ site.url | replace("https://", "") }}</a><br>
-          <a href="{{ site.erasmus_url }}" target="_blank" rel="noopener">{{ site.erasmus_url | replace("https://", "") }}</a></p>
+          <a href="{{ routes.home[lang] }}">{{ site.url | replace("https://", "") }}</a><br>
+          <a href="{{ routes.erasmus[lang] }}">{{ erasmus.title | t(lang) }}</a></p>
       </div>
       <div class="address-card">
         <h3>{{ legal.represented_title | t(lang) }}</h3>

@@ -288,6 +288,27 @@ hr.light { border-top-color: var(--white); }
 .info-card h3 { margin: 0; font-size: 1.5rem; }
 .info-card p { margin: 0; }
 
+/* Erasmus page */
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+.choice-card {
+  display: block; padding: 2.5rem 1.5rem 2rem; border-radius: 16px; text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.choice-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.choice-card.bg-blue, .choice-card.bg-red { color: var(--white); }
+.choice-card h2 { font-size: 2.2rem; }
+.choice-card p { margin: 0 0 1rem; opacity: .9; }
+.choice-arrow { font-size: 1.25rem; opacity: .8; }
+.info-box { padding: 0 .5rem; }
+.info-box p { margin-bottom: .75rem; }
+.bg-blue .info-box .btn-light { color: var(--blue); }
+.feature-image { margin: 2rem auto 0; max-width: 490px; }
+.feature-image img, .gallery img { display: block; width: 100%; height: auto; }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 3rem auto 1rem; max-width: 1000px; }
+@media (min-width: 700px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+.gallery figure { margin: 0; }
+.more-link { margin-top: 1.5rem; }
+
 /* Contact / Impressum */
 .address-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
 .address-card { background: var(--light); border-radius: 12px; padding: 1.5rem; }

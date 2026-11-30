@@ -1,0 +1,113 @@
+# ─────────────────────────────────────────────────────────────
+#  Erasmus page (/erasmus/, /en/erasmus/) – replaces the old site www.erasmus-aachen.de
+#  ⚠ TO CHECK: the German texts of the incoming sections and the English texts of the
+#    tutor section are NEW translations (the old site only had one language each).
+# ─────────────────────────────────────────────────────────────
+title:
+  de: Erasmus in Aachen
+  en: Erasmus in Aachen
+headline:
+  de: Wir machen das Erasmus-Leben in Aachen großartig.
+  en: We make Erasmus life in Aachen awesome.
+intro:
+  de: AEGEE-Aachen e.V. ist die wichtigste Studierendenorganisation für Erasmus in Aachen. Unser Ziel ist, dass internationale Studierende in Aachen die bestmögliche Zeit haben – von der Ankunft bis zur Abreise.
+  en: AEGEE-Aachen e.V. is the main student organisation for Erasmus in Aachen. Our vision is to make sure that international students in Aachen have the best possible experience – from the minute of arrival until the departure.
+
+# The two big choices at the top of the page
+choice_incoming_title:
+  de: Ich komme nach Aachen
+  en: I will come to Aachen
+choice_incoming_text:
+  de: Und ich habe eine großartige Zeit verdient.
+  en: And I deserve to have my life made awesome.
+choice_local_title:
+  de: Ich studiere in Aachen
+  en: I am a local student
+choice_local_text:
+  de: Und ich möchte mithelfen und Events organisieren.
+  en: And I want to contribute by organizing events.
+
+# ── For incoming students ──
+incoming_title:
+  de: Willkommen in Aachen, liebe Internationals!
+  en: Welcome to Aachen, lovely Internationals!
+incoming_intro:
+  de: Schön, dass Du da bist! Bereit für die beste Zeit Deines Lebens? Wir helfen Dir, das Beste aus Deinem Aufenthalt in Aachen zu machen.
+  en: It's good to have you here! Are you ready for the best time of your life? We'll help you make the best out of your stay in Aachen.
+incoming_items:
+  - icon: heart-pulse
+    color: red
+    title:
+      de: Erasmus-Leben in Aachen
+      en: Erasmus life in Aachen
+    text:
+      de: Wo wohnen? Was unternehmen? Wen kennenlernen? Wann wo sein? Wir haben die Antworten auf (fast) alle Deine Fragen. Wir helfen Dir beim Ankommen, bringen Dich mit anderen internationalen und lokalen Studierenden zusammen und machen diese Zeit zur besten Deines Lebens!
+      en: Where to live? What to do? Who to meet? When to be where? We've got the answers to (most of) your questions. We help you settle in, we help you meet other international and local students, and we will make this the best time of your life!
+  - icon: calendar-days
+    color: yellow
+    title:
+      de: Semesterprogramm
+      en: Semester Programme
+    text:
+      de: Während des Semesters organisieren wir viele Kultur- und Freizeit-Events. Alle aktuellen Termine findest Du auf Instagram und Facebook.
+      en: During the semester we organise lots of cultural and fun events. You can find all upcoming dates on Instagram and Facebook.
+  - icon: beer-mug-empty
+    color: green
+    title:
+      de: Erasmus Social Drink
+      en: Erasmus Social Drink
+    text:
+      de: Du bist neu in Aachen und möchtest andere Erasmus-Studierende kennenlernen? Oder suchst Tipps von Locals zu den besten Events und Partys in Aachen? Komm zu unserem Erasmus Social Drink – jeden ersten Montag im Monat ab 20 Uhr im Sowiso.
+      en: You are new in Aachen and hoping to meet some fellow Erasmus students? Or you want local students to give you tips about the best events and parties in Aachen? Join us for our Erasmus Social Drink on the first Monday of each month, starting at 8 pm at Sowiso.
+
+key_title:
+  de: Key to Aachen
+  en: Key to Aachen
+key_text:
+  de: Jedes Jahr veröffentlichen wir die kurze, aber nützliche Broschüre „Key to Aachen“ – wortwörtlich der Schlüssel für Deinen Start in Aachen. Sie enthält alles Wichtige, vom Organisieren Deines Studiums an RWTH oder FH Aachen über deutsche Bürokratie, Mülltrennung und Pfand bis zu den besten Restaurants, Kneipen, Bars und Clubs in Deiner Nähe. Lies sie ganz oder schau gezielt nach, wenn Du eine Frage hast. Aber vor allem – genieß Deine Zeit in Aachen!
+  en: Every year we publish the short yet useful brochure called “Key to Aachen” – literally the key for kicking off your life in Aachen. It contains all the useful information, from how to organise your studies at RWTH or FH Aachen, German bureaucracy and German waste and deposit rules, to the hottest restaurants, pubs, bars and clubs in your neighbourhood. Read it as a whole or take a look inside for specific questions. But most importantly – enjoy your time in Aachen!
+key_pdf: /assets/uploads/Key_to_Aachen_2018-2019.pdf
+key_button:
+  de: Broschüre herunterladen (PDF)
+  en: Download the brochure (PDF)
+
+# ── For local students: become a tutor ──
+tutor_title:
+  de: Erasmus-Tutor werden!
+  en: Become an Erasmus tutor!
+tutor_tagline:
+  de: "#erasmuslife, nur halt in Aachen. Wir bieten den Internationals ein hochkarätiges Programm an – sei ein Teil davon und werde Erasmus-Tutor!"
+  en: "#erasmuslife, just in Aachen. We offer the Internationals a top-class programme – be part of it and become an Erasmus tutor!"
+tutor_image: /assets/img/erasmus/header4.png
+tutor_text:
+  de: |-
+    Um den neuen Erasmi ihre Ankunft so gesellig wie möglich zu gestalten, bilden sich **HOMIE-Groups** (Humongous, Outstanding, Mindblowing Initiation for Exchange students) von jeweils 2–3 Erasmustutoren und etwa 10–14 Incomings. Als Tutor sorgst Du dann dafür, dass sie in Aachen einen ständigen Ansprechpartner haben und das ganze Semester Spaß haben (außer natürlich in der Klausurenphase … ganz bestimmt). Hinzu kommt selbstverständlich die Teilnahme an der legendären **HOMIE-Week** inkl. Pub Crawl, City-Rallye und einer Menge Partys und Events!
+
+    Die HOMIE-Week findet während der Welcome Week der RWTH kurz vor Semesterbeginn statt und bietet den Incomings ein Programm, um Aachen und das Studierendenleben kennen und genießen zu lernen. Diese Woche solltest Du Dir auf keinen Fall entgehen lassen!
+
+    Das klingt interessant, aber Du hast so etwas noch nie gemacht? Kein Problem! Für alle Erasmustutoren findet an verschiedenen Terminen im September ein ganztägiger Workshop statt, der Dich optimal auf Deinen Einsatz als Tutor vorbereitet. Die Workshops sind auf Englisch und auf Deutsch. Du lernst nicht nur, wie man Fettnäpfchen meiden oder sogar nutzen kann und wie man die passende Gruppendynamik fördert, sondern Du wirst im gemütlichen Beisammensein auch viele andere Tutoren kennenlernen.
+
+    Wenn Du also Lust hast, den armen Seelen, die sich ins regnerische Aachen verirrt haben, etwas zu bieten und dabei selbst jede Menge Spaß mit neuen Leuten zu haben, bewirb Dich jetzt!
+  en: |-
+    To make the arrival of the new Erasmus students as sociable as possible, we form **HOMIE groups** (Humongous, Outstanding, Mindblowing Initiation for Exchange students) of 2–3 Erasmus tutors and about 10–14 incoming students each. As a tutor, you make sure they always have someone to turn to in Aachen and have fun all semester long (except during exam season, of course … definitely). And of course you take part in the legendary **HOMIE Week**, including a pub crawl, a city rally and lots of parties and events!
+
+    The HOMIE Week takes place during the RWTH Welcome Week just before the semester starts and offers the incoming students a programme to get to know and enjoy Aachen and student life. You really shouldn't miss this week!
+
+    Sounds interesting, but you've never done anything like this before? No problem! For all Erasmus tutors there is a one-day workshop on several dates in September that prepares you perfectly for your role as a tutor. The workshops are held in English and German. You will not only learn how to avoid (or even use) cultural faux pas and how to encourage good group dynamics – you'll also get to know lots of other tutors in a relaxed atmosphere.
+
+    So if you feel like offering something to the poor souls who have wandered into rainy Aachen, and having loads of fun with new people yourself, apply now!
+tutor_gallery:
+  - /assets/img/erasmus/polarbearclub.png
+  - /assets/img/erasmus/clublights.png
+  - /assets/img/erasmus/flags.png
+  - /assets/img/erasmus/aachenpeople.png
+tutor_form_url: https://docs.google.com/forms/d/1qRCwV6rI3i_7Mqxn5xeyPUK8FdeZ9zKhF17LRZ47MY4/viewform
+tutor_button:
+  de: Jetzt als Tutor bewerben
+  en: Apply as a tutor now
+tutor_more:
+  de: Du möchtest Dich darüber hinaus bei AEGEE engagieren?
+  en: Want to get involved with AEGEE beyond that?
+tutor_more_button:
+  de: Mitglied werden
+  en: Become a member

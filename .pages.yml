@@ -55,7 +55,6 @@ content:
       - { name: email_privacy, label: "E-Mail Datenschutz", type: string }
       - { name: instagram_url, label: Instagram-Link, type: string }
       - { name: facebook_url, label: Facebook-Link, type: string }
-      - { name: erasmus_url, label: Erasmus-Website, type: string }
       - { name: stammtisch_title, label: "Stammtisch – Name", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
       - { name: stammtisch_time, label: "Stammtisch – Wann", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
       - { name: stammtisch_place, label: "Stammtisch – Wo", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
@@ -111,8 +110,48 @@ content:
           - { name: id, label: "Kurz-ID (für Links, z. B. erasmus)", type: string, required: true }
           - { name: icon, label: "Icon-Name", type: string, description: "Ein Font-Awesome-Icon, z. B. globe, heart, users, music, camera. Suche: fontawesome.com/search?ic=free" }
           - { name: color, label: Farbe, type: select, options: { values: [blue, red, yellow, green, purple] } }
+          - { name: page, label: "Button „Mehr erfahren“ zu Seite (optional)", type: select, options: { values: ["", erasmus, team, join, contact] } }
           - { name: short, label: "Kurztext (Kachel Startseite)", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
           - { name: long, label: "Langtext (Aktivitäten-Seite)", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+
+  # ───────────────────────── Erasmus ─────────────────────────
+  - name: erasmus
+    label: "✈️ Erasmus (ersetzt erasmus-aachen.de)"
+    type: file
+    path: src/_data/erasmus.yml
+    format: yaml
+    fields:
+      - { name: title, label: "Seitentitel (Menü/Browser-Tab)", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: headline, label: Überschrift oben, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: intro, label: Einleitung, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: choice_incoming_title, label: "Kachel „Ich komme nach Aachen“ – Titel", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: choice_incoming_text, label: "Kachel „Ich komme nach Aachen“ – Text", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: choice_local_title, label: "Kachel „Ich studiere in Aachen“ – Titel", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: choice_local_text, label: "Kachel „Ich studiere in Aachen“ – Text", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: incoming_title, label: "Incomings – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: incoming_intro, label: "Incomings – Einleitung", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - name: incoming_items
+        label: "Incomings – Kacheln (die 2. Kachel bekommt Instagram/Facebook-Buttons)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+          - { name: icon, label: "Icon-Name (fontawesome.com/search?ic=free)", type: string }
+          - { name: color, label: Farbe, type: select, options: { values: [blue, red, yellow, green, purple] } }
+          - { name: text, label: Text, type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: key_title, label: "Key to Aachen – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: key_text, label: "Key to Aachen – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: key_pdf, label: "Key to Aachen – PDF (leer = kein Button)", type: file }
+      - { name: key_button, label: "Key to Aachen – Button", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: tutor_title, label: "Tutor – Überschrift", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: tutor_tagline, label: "Tutor – Einleitung", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: tutor_image, label: "Tutor – Bild oben", type: image }
+      - { name: tutor_text, label: "Tutor – Text", type: object, fields: [ { name: de, label: Deutsch, type: text }, { name: en, label: English, type: text } ] }
+      - { name: tutor_gallery, label: "Tutor – Bildergalerie", type: image, list: true }
+      - { name: tutor_form_url, label: "🔗 Link zum Tutor-Bewerbungsformular (leer = kein Button)", type: string }
+      - { name: tutor_button, label: "Tutor – Button", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: tutor_more, label: "Hinweis Mitglied werden", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
+      - { name: tutor_more_button, label: "Link-Text Mitglied werden", type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
 
   # ───────────────────────── Mitglied werden ─────────────────────────
   - name: membership
@@ -148,7 +187,7 @@ content:
         list: true
         fields:
           - { name: label, label: Beschriftung, type: object, fields: [ { name: de, label: Deutsch, type: string }, { name: en, label: English, type: string } ] }
-          - { name: page, label: "Interne Seite", type: select, options: { values: ["", home, team, activities, join, contact, privacy] } }
+          - { name: page, label: "Interne Seite", type: select, options: { values: ["", home, team, activities, erasmus, join, contact, privacy] } }
           - { name: url, label: "ODER externer Link", type: string }
 
   - name: ui

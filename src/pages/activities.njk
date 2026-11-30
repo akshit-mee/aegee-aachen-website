@@ -42,6 +42,9 @@ eleventyComputed:
     <h2 class="section-heading">{{ a.title | t(lang) }}</h2>
     <hr class="light">
     <div class="lead-text text-left-mobile">{{ a.long | t(lang) | md | safe }}</div>
+    {%- if a.page and routes[a.page] %}
+    <p class="btn-row"><a class="btn btn-xl btn-light" href="{{ routes[a.page][lang] }}">{{ ui.more | t(lang) }} →</a></p>
+    {%- endif %}
   </div>
 </section>
 {%- endfor %}
