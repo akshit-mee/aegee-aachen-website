@@ -28,17 +28,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # ─────────────── GitHub Pages preview ───────────────
-  pages:
+  # ─────────────── GitHub Pages preview: build ───────────────
+  pages-build:
     if: vars.PAGES_PREVIEW != 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     env:
       PATH_PREFIX: /${{ github.event.repository.name }}/
     steps:
@@ -50,10 +45,22 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # ─────────────── GitHub Pages preview: publish ───────────────
+  # (separate job, as recommended by GitHub – avoids "No artifacts found" races)
+  pages-deploy:
+    needs: pages-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
 
