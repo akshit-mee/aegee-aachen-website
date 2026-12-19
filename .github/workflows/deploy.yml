@@ -34,10 +34,25 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pages: read
     env:
-      PATH_PREFIX: /${{ github.event.repository.name }}/
+      # Keep the preview out of Google until it becomes the real site.
+      # To allow indexing: add repository variable PAGES_NOINDEX = false.
+      NOINDEX: ${{ vars.PAGES_NOINDEX || 'true' }}
     steps:
       - uses: actions/checkout@v4
+      # Asks GitHub where the site is served: with a custom domain (e.g. aegee-aachen.de)
+      # it lives at "/", otherwise under "/<repo-name>/" on github.io.
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Set path prefix and site URL
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          echo "PATH_PREFIX=${BASE_PATH%/}/" >> "$GITHUB_ENV"
+          echo "SITE_URL=${ORIGIN%/}" >> "$GITHUB_ENV"
+          echo "Building for ${ORIGIN%/}${BASE_PATH%/}/"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

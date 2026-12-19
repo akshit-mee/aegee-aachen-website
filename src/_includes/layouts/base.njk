@@ -2,6 +2,7 @@
 {%- set otherLang = "en" if lang == "de" else "de" -%}
 {%- set fullTitle = site.name if pageKey == "home" else (title ~ " – " ~ site.name) -%}
 {%- set description = (description or (home.mission | t(lang))) | plain -%}
+{%- set siteUrl = siteUrlOverride or site.url -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -14,16 +15,16 @@
   <meta name="robots" content="noindex, nofollow">{# preview copy on GitHub Pages – keep it out of Google #}
   {%- endif %}
   {%- if routes[pageKey] %}
-  <link rel="canonical" href="{{ site.url }}{{ routes[pageKey][lang] }}">
-  <link rel="alternate" hreflang="de" href="{{ site.url }}{{ routes[pageKey].de }}">
-  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ routes[pageKey].en }}">
-  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ routes[pageKey].de }}">
+  <link rel="canonical" href="{{ siteUrl }}{{ routes[pageKey][lang] }}">
+  <link rel="alternate" hreflang="de" href="{{ siteUrl }}{{ routes[pageKey].de }}">
+  <link rel="alternate" hreflang="en" href="{{ siteUrl }}{{ routes[pageKey].en }}">
+  <link rel="alternate" hreflang="x-default" href="{{ siteUrl }}{{ routes[pageKey].de }}">
   {%- endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ fullTitle }}">
   <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ site.url }}{{ home.hero_image }}">
+  <meta property="og:image" content="{{ siteUrl }}{{ home.hero_image }}">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>

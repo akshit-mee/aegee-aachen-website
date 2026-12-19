@@ -18,8 +18,15 @@ const FA_DIR = "node_modules/@fortawesome/fontawesome-free/svgs";
 export default function (eleventyConfig) {
   // ── Data: allow .yml / .yaml data files ────────────────────────────
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
-  // true on the GitHub Pages preview → adds <meta name="robots" content="noindex">
-  eleventyConfig.addGlobalData("isPreview", PATH_PREFIX !== "/");
+  // true → adds <meta name="robots" content="noindex">. Set NOINDEX=true/false to force it;
+  // by default only builds under a sub-path (the github.io preview) are hidden from Google.
+  eleventyConfig.addGlobalData(
+    "isPreview",
+    process.env.NOINDEX ? process.env.NOINDEX === "true" : PATH_PREFIX !== "/"
+  );
+  // Absolute site address for canonical/social links. SITE_URL (set by the GitHub Pages
+  // workflow, e.g. https://aegee-aachen.de) overrides "url" from src/_data/site.yml.
+  eleventyConfig.addGlobalData("siteUrlOverride", (process.env.SITE_URL || "").replace(/\/$/, ""));
 
   // Rewrites all root-relative links (href/src/srcset) to include PATH_PREFIX
   eleventyConfig.addPlugin(HtmlBasePlugin);
