@@ -46,30 +46,6 @@ groups:
         role: { de: Board Member, en: Board Member }
         photo: /assets/img/profiles/Veysel.jpg
 
-  - id: arbeitsstab
-    is_board: false
-    color: red
-    email: stab@aegee-aachen.org
-    title:
-      de: Der Arbeitsstab
-      en: Content Committee
-    intro:
-      de: Der Arbeitsstab unterstützt unsere Mitglieder bei der Projektarbeit. Projektbezogene Anfragen finden unter dieser Adresse eine schnelle Antwort.
-      en: The Content Committee supports our members in their work on projects. Any questions related to current projects will find a quick answer at this address.
-    people:
-      - name: Wisam Nassar
-        role: { de: Marketing Executive, en: Marketing Executive }
-        photo: ""
-      - name: Leon Kogel
-        role: { de: Content Executive, en: Content Executive }
-        photo: /assets/img/profiles/leon.jpg
-      - name: Fabian Hahn
-        role: { de: Human Resources Executive, en: Human Resources Executive }
-        photo: ""
-      - name: Nicolai Christians
-        role: { de: Erasmus Executive, en: Erasmus Executive }
-        photo: ""
-
   - id: advisory-board
     is_board: false
     color: yellow

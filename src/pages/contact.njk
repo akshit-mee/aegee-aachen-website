@@ -17,7 +17,7 @@ eleventyComputed:
         {% icon "house", "icon-2x text-blue" %}
         <h2>{{ site.name }}</h2>
         <p>{{ site.address.street }}<br>{{ site.address.city }}</p>
-        <p>{{ ui.email | t(lang) }}: {{ site.email_info }}<br>
+        <p>{{ ui.email | t(lang) }}: {{ site.email_board }}<br>
           <a href="{{ routes.home[lang] }}">{{ (siteUrlOverride or site.url) | replace("https://", "") }}</a><br>
           <a href="{{ routes.erasmus[lang] }}">{{ erasmus.title | t(lang) }}</a></p>
       </div>
